@@ -50,7 +50,7 @@ internal class CustomPropOptionControl : UISprite
 		undoButton.size = new Vector2(22, 22);
 		undoButton.SetIcon("I_Undo.png");
 		undoButton.text = " ";
-		undoButton.tooltip = "Reset this prop's settings to their default values";
+		undoButton.tooltip = Locale.Get("Tip_ResetProp", "Reset this prop's settings to their default values");
 		undoButton.relativePosition = new Vector2(width - 22 - 6, 6);
 		undoButton.eventClick += UndoButton_eventClick;
 
@@ -58,7 +58,7 @@ internal class CustomPropOptionControl : UISprite
 		clearButton.size = new Vector2(22, 22);
 		clearButton.SetIcon("I_Cancel.png");
 		clearButton.text = " ";
-		clearButton.tooltip = "Clears this prop so it does not get generated with your roads";
+		clearButton.tooltip = Locale.Get("Tip_ClearProp", "Clears this prop so it does not get generated with your roads");
 		clearButton.relativePosition = new Vector2(undoButton.relativePosition.x - (2 * Margin) - 22, 6);
 		clearButton.eventClick += ClearButton_eventClick;
 
@@ -74,11 +74,11 @@ internal class CustomPropOptionControl : UISprite
 		pillarSelectButton.size = new Vector2(240, 50);
 		pillarSelectButton.relativePosition = new Vector2(width - pillarSelectButton.width - Margin, 30 + (2 * Margin));
 
-		var label = propSelectButton.AddLabel("Prop", SpriteAlignment.LeftCenter, 0.8F);
+		var label = propSelectButton.AddLabel(Locale.Get("Lbl_Prop", "Prop"), SpriteAlignment.LeftCenter, 0.8F);
 		label.relativePosition = new Vector2(-propSelectButton.relativePosition.x + (2 * Margin), label.relativePosition.y);
-		label = treeSelectButton.AddLabel("Tree", SpriteAlignment.LeftCenter, 0.8F);
+		label = treeSelectButton.AddLabel(Locale.Get("Lbl_Tree", "Tree"), SpriteAlignment.LeftCenter, 0.8F);
 		label.relativePosition = new Vector2(-treeSelectButton.relativePosition.x + (2 * Margin), label.relativePosition.y);
-		label = pillarSelectButton.AddLabel("Pillar", SpriteAlignment.LeftCenter, 0.8F);
+		label = pillarSelectButton.AddLabel(Locale.Get("Lbl_Pillar", "Pillar"), SpriteAlignment.LeftCenter, 0.8F);
 		label.relativePosition = new Vector2(-pillarSelectButton.relativePosition.x + (2 * Margin), label.relativePosition.y);
 
 		yPos = propSelectButton.relativePosition.y + propSelectButton.height + Margin;

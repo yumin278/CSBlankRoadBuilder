@@ -103,7 +103,7 @@ public class RoadBuilderPanel : UIPanel
 
 		_continueButton = AddUIComponent<SlickButton>();
 		_continueButton.relativePosition = new Vector2(width - _continueButton.width - 10, height - 40);
-		_continueButton.text = "Build Road";
+		_continueButton.text = Locale.Get("Panel_BuildRoad", "Build Road");
 		_continueButton.SetIcon("I_Tools.png");
 		_continueButton.eventClick += _continueButton_eventClick;
 
@@ -115,7 +115,7 @@ public class RoadBuilderPanel : UIPanel
 
 		_clearFiltersButton = AddUIComponent<SlickButton>();
 		_clearFiltersButton.relativePosition = new Vector2(10, height - 40);
-		_clearFiltersButton.text = "Clear Filters";
+		_clearFiltersButton.text = Locale.Get("Panel_ClearFilters", "Clear Filters");
 		_clearFiltersButton.SetIcon("I_ClearFilter.png");
 		_clearFiltersButton.eventClick += _clearFiltersButton_eventClick;
 
@@ -141,10 +141,10 @@ public class RoadBuilderPanel : UIPanel
 		_roadStatusDropDown.relativePosition = new Vector3(width - _roadSizeDropDown.width - 10, 104);
 		_roadStatusDropDown.eventSelectedIndexChanged += (s, _) => RefreshView();
 
-		AddLabel(_roadTypeDropDown, "Road Type", TextAlignment.Left);
-		AddLabel(_roadSizeDropDown, "Road Size", TextAlignment.Left);
-		AddLabel(_roadStatusDropDown, "Road Status", TextAlignment.Left);
-		AddLabel(_searchTextBox, "Search", TextAlignment.Center);
+		AddLabel(_roadTypeDropDown, Locale.Get("Panel_RoadType", "Road Type"), TextAlignment.Left);
+		AddLabel(_roadSizeDropDown, Locale.Get("Panel_RoadSize", "Road Size"), TextAlignment.Left);
+		AddLabel(_roadStatusDropDown, Locale.Get("Panel_RoadStatus", "Road Status"), TextAlignment.Left);
+		AddLabel(_searchTextBox, Locale.Get("Panel_Search", "Search"), TextAlignment.Center);
 
 		ReadXMLFiles();
 
@@ -517,3 +517,5 @@ public class RoadBuilderPanel : UIPanel
 	private class RoadSizeFilterDropDown : EnumDropDown<RoadSizeFilter> { }
 	private class RoadStatusFilterDropDown : EnumDropDown<RoadStatusFilter> { }
 }
+
+

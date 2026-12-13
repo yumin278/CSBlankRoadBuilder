@@ -5,7 +5,7 @@ using ColossalFramework.UI;
 namespace BlankRoadBuilder.UI.Options;
 internal partial class FillerOptions : OptionsPanelBase
 {
-	public override string TabName => "Custom Filler Settings";
+	public override string TabName => BlankRoadBuilder.Util.Locale.Get("Tab_CustomFillers", "Custom Filler Settings");
 
 	public FillerOptions(MarkingType markingType, UITabstrip tabStrip, int tabIndex, int tabCount) : base(tabStrip, tabIndex, tabCount)
 	{
@@ -32,7 +32,7 @@ internal partial class FillerOptions : OptionsPanelBase
 
 internal partial class LineOptions : OptionsPanelBase
 {
-	public override string TabName => "Custom Line Settings";
+	public override string TabName => BlankRoadBuilder.Util.Locale.Get("Tab_CustomLines", "Custom Line Settings");
 
 	public LineOptions(MarkingType markingType, UITabstrip tabStrip, int tabIndex, int tabCount) : base(tabStrip, tabIndex, tabCount)
 	{

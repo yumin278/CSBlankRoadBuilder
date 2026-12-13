@@ -53,7 +53,7 @@ internal abstract class CustomMarkingOptionControl<DropDown, EnumType> : UISprit
 		undoButton.size = new Vector2(22, 22);
 		undoButton.SetIcon("I_Undo.png");
 		undoButton.text = " ";
-		undoButton.tooltip = "Reset this marking option";
+		undoButton.tooltip = Locale.Get("Tip_ResetMarking", "Reset this marking option");
 		undoButton.relativePosition = new Vector2(width - 22 - 6, 6);
 		undoButton.eventClick += UndoButton_eventClick;
 
@@ -112,9 +112,9 @@ internal abstract class CustomMarkingOptionControl<DropDown, EnumType> : UISprit
 		dashSpaceTB.textScale = 0.8F;
 		dashSpaceTB.size = new Vector2(100, 18);
 
-		lineWidthTB.AddLabel("Line Width", SpriteAlignment.LeftCenter);
-		dashWidthTB.AddLabel("Dash Width", SpriteAlignment.LeftCenter);
-		dashSpaceTB.AddLabel("Dash Space", SpriteAlignment.LeftCenter);
+		lineWidthTB.AddLabel(Locale.Get("Mark_LineWidth", "Line Width"), SpriteAlignment.LeftCenter);
+		dashWidthTB.AddLabel(Locale.Get("Mark_DashWidth", "Dash Width"), SpriteAlignment.LeftCenter);
+		dashSpaceTB.AddLabel(Locale.Get("Mark_DashSpace", "Dash Space"), SpriteAlignment.LeftCenter);
 		lineWidthTB.AddLabel("m", SpriteAlignment.RightCenter);
 		dashWidthTB.AddLabel("m", SpriteAlignment.RightCenter);
 		dashSpaceTB.AddLabel("m", SpriteAlignment.RightCenter);
@@ -226,3 +226,4 @@ internal abstract class CustomMarkingOptionControl<DropDown, EnumType> : UISprit
 	protected abstract void SetDashWidth(float val);
 	protected abstract void SetDashSpace(float val);
 }
+

@@ -11,7 +11,7 @@ using UnityEngine;
 namespace BlankRoadBuilder.UI.Options;
 internal class LaneSizeOptions : OptionsPanelBase
 {
-	public override string TabName { get; } = "Lane Sizes";
+	public override string TabName { get; } = BlankRoadBuilder.Util.Locale.Get("Tab_LaneSizes", "Lane Sizes");
 
 	private readonly List<Action> ResetActions = new List<Action>();
 
@@ -41,7 +41,7 @@ internal class LaneSizeOptions : OptionsPanelBase
 		}
 
 		y = yPos;
-		var diagonalParking = AddSlider("Diagonal Parking", 0.1F, 10F, 0.1F, ModOptions.LaneSizes.DiagonalParkingSize, "m", 350, i % 2 == 0 ? LeftMargin : (350 + (LeftMargin * 2)));
+		var diagonalParking = AddSlider(BlankRoadBuilder.Util.Locale.Get("Lbl_DiagonalParking", "Diagonal Parking"), 0.1F, 10F, 0.1F, ModOptions.LaneSizes.DiagonalParkingSize, "m", 350, i % 2 == 0 ? LeftMargin : (350 + (LeftMargin * 2)));
 
 		if (i++ % 2 == 0)
 			yPos = y;
@@ -56,7 +56,7 @@ internal class LaneSizeOptions : OptionsPanelBase
 		};
 
 		y = yPos;
-		var horizontalParking = AddSlider("Horizontal Parking", 0.1F, 10F, 0.1F, ModOptions.LaneSizes.HorizontalParkingSize, "m", 350, i % 2 == 0 ? LeftMargin : (350 + (LeftMargin * 2)));
+		var horizontalParking = AddSlider(BlankRoadBuilder.Util.Locale.Get("Lbl_HorizontalParking", "Horizontal Parking"), 0.1F, 10F, 0.1F, ModOptions.LaneSizes.HorizontalParkingSize, "m", 350, i % 2 == 0 ? LeftMargin : (350 + (LeftMargin * 2)));
 
 		if (i++ % 2 == 0)
 			yPos = y;
@@ -73,7 +73,7 @@ internal class LaneSizeOptions : OptionsPanelBase
 		var resetButton = _panel.AddUIComponent<SlickButton>();
 		resetButton.size = new Vector2(230, 30);
 		resetButton.relativePosition = new Vector2(25, yPos + Margin);
-		resetButton.text = "Reset all lane widths";
+		resetButton.text = BlankRoadBuilder.Util.Locale.Get("Btn_ResetLaneWidths", "Reset all lane widths");
 		resetButton.SetIcon("I_Undo.png");
 		resetButton.eventClicked += ResetButton_eventClicked;
 	}

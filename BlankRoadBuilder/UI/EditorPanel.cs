@@ -40,8 +40,8 @@ public class EditorPanel : UIPanel
 		BuildButton.textScale = 0.85F;
 		BuildButton.size = new Vector2(175, 30);
 		BuildButton.relativePosition = new Vector2(72, 15);
-		BuildButton.text = "Generate Road";
-		BuildButton.tooltip = "Import a road you've created in Thumbnail Maker";
+		BuildButton.text = Locale.Get("Editor_GenerateRoad", "Generate Road");
+		BuildButton.tooltip = Locale.Get("Editor_GenerateRoadTip", "Import a road you've created in Thumbnail Maker");
 		BuildButton.SetIcon("I_Tools.png");
 		BuildButton.eventClick += BuildButton_Click;
 
@@ -49,22 +49,22 @@ public class EditorPanel : UIPanel
 		TMButton.textScale = 0.85F;
 		TMButton.size = new Vector2(175, 30);
 		TMButton.relativePosition = new Vector2(72, 55);
-		TMButton.text = "Design Road";
-		TMButton.tooltip = "Opens the Thumbnail Maker tool used to create road configurations";
+		TMButton.text = Locale.Get("Editor_DesignRoad", "Design Road");
+		TMButton.tooltip = Locale.Get("Editor_DesignRoadTip", "Opens the Thumbnail Maker tool used to create road configurations");
 		TMButton.SetIcon("I_Brush.png");
 		TMButton.eventClick += TMButton_Click;
 
 		RoadFolderButton = AddUIComponent<SlickButton>();
 		RoadFolderButton.size = new Vector2(30, 30);
 		RoadFolderButton.relativePosition = new Vector2(260, 15);
-		RoadFolderButton.tooltip = "Open the folder where road configurations are stored";
+		RoadFolderButton.tooltip = Locale.Get("Editor_RoadFolderTip", "Open the folder where road configurations are stored");
 		RoadFolderButton.SetIcon("I_Folder.png");
 		RoadFolderButton.eventClick += RoadFolderButton_Click;
 
 		TMFolderButton = AddUIComponent<SlickButton>();
 		TMFolderButton.size = new Vector2(30, 30);
 		TMFolderButton.relativePosition = new Vector2(260, 55);
-		TMFolderButton.tooltip = "Open the folder where Thumbnail Maker is stored";
+		TMFolderButton.tooltip = Locale.Get("Editor_TMFolderTip", "Open the folder where Thumbnail Maker is stored");
 		TMFolderButton.SetIcon("I_Folder.png");
 		TMFolderButton.eventClick += TMFolderButton_Click;
 
@@ -103,7 +103,7 @@ public class EditorPanel : UIPanel
 			else
 			{
 				var panel = UIView.library.ShowModal<ExceptionPanel>("ThumbnailMakerMissing");
-				panel.SetMessage("Thumbnail Maker Missing", "The thumbnail maker application is missing from your computer.\r\n\r\nThis may be caused by missing files in the mod folder, or that your antivirus removed it.", true);
+				panel.SetMessage(Locale.Get("Editor_TMMissingTitle", "Thumbnail Maker Missing"), "The thumbnail maker application is missing from your computer.\r\n\r\nThis may be caused by missing files in the mod folder, or that your antivirus removed it.", true);
 			}
 		}
 		catch (Exception ex) { UnityEngine.Debug.LogException(ex); }
@@ -150,3 +150,4 @@ public class EditorPanel : UIPanel
 		Destroyed = true;
 	}
 }
+

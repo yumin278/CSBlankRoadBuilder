@@ -1,6 +1,7 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
 		<TargetFramework>net3.5</TargetFramework>
 		<Deterministic>false</Deterministic>
 		<AssemblyTitle>Road Builder</AssemblyTitle>
@@ -10,9 +11,9 @@
 		<ImplicitUsings>disable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-		<Version>1.5.0</Version>
-		<FileVersion>1.5.0</FileVersion>
-		<AssemblyVersion>1.5.0</AssemblyVersion>
+		<Version>1.6.0</Version>
+		<FileVersion>1.6.0</FileVersion>
+		<AssemblyVersion>1.6.0</AssemblyVersion>
 		<Configurations>Stable Debug;Stable Release</Configurations>
 	</PropertyGroup>
 
@@ -32,6 +33,7 @@
 	</PropertyGroup>
 
 	<PropertyGroup>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
 		<ManagedDLLPath>$(SolutionDir)/libs</ManagedDLLPath>
 		<SteamPath>~/Library/Application Support/Steam/</SteamPath>
 		<CSPath>/steamapps/common/Cities_Skylines</CSPath>
@@ -127,6 +129,12 @@
 		<None Include="Properties\Localize.en-GB.resx">
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 		</None>
+    <None Include="Properties\Localize.pt-BR.resx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Properties\Localize.pt.resx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
 		<None Include="Properties\Localize.resx">
 			<Generator>LocalizeGenerator</Generator>
 			<LastGenOutput>Localize.cs</LastGenOutput>
@@ -168,7 +176,7 @@
 	</Target>
 	
 	<PropertyGroup Condition="'$(Configuration)' == 'Stable Release' OR '$(Configuration)' == 'Stable Debug'">
-		<WorkshopId>2891132324</WorkshopId>
+		<WorkshopId>3853150240</WorkshopId>
 		<Type>Stable</Type>
 		<LocalDir>$(LOCALAPPDATA)\Colossal Order\Cities_Skylines\Addons\Mods\$(MSBuildProjectName)$(Type)</LocalDir>
 		<WorkshopDir>C:\Program Files (x86)\Steam\steamapps\workshop\content\255710\$(WorkshopId)</WorkshopDir>
@@ -190,4 +198,11 @@
 		<Copy SourceFiles="$(ProjectDir)PreviewImage$(Type).png" DestinationFiles="$(WorkshopDir)\PreviewImage.png" />
 	</Target>
 </Project>
+
+
+
+
+
+
+
 

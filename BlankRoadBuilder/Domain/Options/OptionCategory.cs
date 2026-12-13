@@ -7,7 +7,19 @@ public class OptionCategory
 	public const string DESIGN = "Road Design";
 	public const string OTHER = "Others";
 
-	public static string GetIcon(string? category)
+	public static string GetLocalizedName(string? category)
+        {
+                return category switch
+                {
+                        MARKINGS => BlankRoadBuilder.Util.Locale.Get("Cat_Markings", MARKINGS),
+                        PROPS => BlankRoadBuilder.Util.Locale.Get("Cat_Props", PROPS),
+                        DESIGN => BlankRoadBuilder.Util.Locale.Get("Cat_Design", DESIGN),
+                        OTHER => BlankRoadBuilder.Util.Locale.Get("Cat_Others", OTHER),
+                        _ => category ?? string.Empty
+                };
+        }
+
+        public static string GetIcon(string? category)
 	{
 		return category switch
 		{

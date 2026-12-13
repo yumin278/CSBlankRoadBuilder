@@ -106,7 +106,7 @@ public class GenerationPanel : UIPanel
 
 				var panel = UIView.library.ShowModal<ExceptionPanel>("ExceptionPanel");
 
-				panel.SetMessage("Failed to generate this road", $"{stateInfo.Exception.Message}\r\n\r\n{stateInfo.Exception}", true);
+				panel.SetMessage(Locale.Get("Gen_FailedTitle", "Failed to generate this road"), $"{stateInfo.Exception.Message}\r\n\r\n{stateInfo.Exception}", true);
 
 				EventClose?.Invoke();
 				yield break;
@@ -174,3 +174,4 @@ public class GenerationPanel : UIPanel
 		}
 	}
 }
+

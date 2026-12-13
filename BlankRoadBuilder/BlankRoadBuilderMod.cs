@@ -1,6 +1,7 @@
-﻿using AdaptiveRoads.UI.RoadEditor;
+using AdaptiveRoads.UI.RoadEditor;
 
 using BlankRoadBuilder.UI;
+using BlankRoadBuilder.Util;
 using BlankRoadBuilder.UI.Options;
 
 using ColossalFramework;
@@ -36,7 +37,7 @@ public class BlankRoadBuilderMod : BasePatcherMod<BlankRoadBuilderMod>
 
 	protected override Version RequiredGameVersion => new (1, 21, 2, 5);
 	public override string NameRaw => "Road Builder";
-	public override string Description => "Tool that allows you to create roads without dealing with the tedious asset editor";
+	public override string Description => Locale.Get("Mod_Description", "Tool that allows you to create roads without dealing with the tedious asset editor");
 	protected override ulong StableWorkshopId => 3853150240ul;
 	protected override ulong BetaWorkshopId => 3853150240ul;
 	protected override string IdRaw => nameof(BlankRoadBuilderMod);
@@ -44,7 +45,8 @@ public class BlankRoadBuilderMod : BasePatcherMod<BlankRoadBuilderMod>
 	protected override LocalizeManager LocalizeManager { get; } = new LocalizeManager("Localize", typeof(BlankRoadBuilderMod).Assembly);
 	public override List<ModVersion> Versions { get; } = new List<ModVersion>
 	{
-		new ModVersion(new Version("1.5.0"), new DateTime(2026, 12, 12)),
+		new ModVersion(new Version("1.6.0"), new DateTime(2026, 12, 12)),
+		new ModVersion(new Version("1.5.1"), new DateTime(2026, 12, 12)),
 			new ModVersion(new Version("1.4.6"), new DateTime(2023, 6, 27)),
 		new ModVersion(new Version("1.4.5"), new DateTime(2023, 6, 18)),
 		new ModVersion(new Version("1.4.4"), new DateTime(2023, 4, 28)),
@@ -230,3 +232,6 @@ public class BlankRoadBuilderMod : BasePatcherMod<BlankRoadBuilderMod>
 		Directory.Delete(directory);
 	}
 }
+
+
+

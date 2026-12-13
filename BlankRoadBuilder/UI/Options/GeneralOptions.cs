@@ -1,5 +1,7 @@
-﻿using BlankRoadBuilder.Domain.Options;
+using BlankRoadBuilder.Domain.Options;
 using BlankRoadBuilder.Util;
+using ModsCommon;
+using System.Globalization;
 
 using ColossalFramework.UI;
 
@@ -13,7 +15,7 @@ using UnityEngine;
 namespace BlankRoadBuilder.UI.Options;
 internal class GeneralOptions : OptionsPanelBase
 {
-	public override string TabName { get; } = "General";
+	public override string TabName { get; } = Locale.Get("Tab_General", "General");
 
 	private struct Setting
 	{
@@ -44,7 +46,7 @@ internal class GeneralOptions : OptionsPanelBase
 			icon.relativePosition = new Vector2(Margin, yPos + ((30 - 32) / 2));
 
 			var title = _panel.AddUIComponent<UILabel>();
-			title.text = grp.Key?.ToUpper();
+			title.text = OptionCategory.GetLocalizedName(grp.Key).ToUpper();
 			title.textScale = 1.4F;
 			title.font = UIFonts.SemiBold;
 			title.autoSize = true;
@@ -56,18 +58,19 @@ internal class GeneralOptions : OptionsPanelBase
 			{
 				if (GenerateSettingComponent(setting) is UIComponent component)
 				{
-					if (!string.IsNullOrEmpty(setting.Info?.Description))
+					if (!string.IsNullOrEmpty(Locale.Get($"Opt_{setting.Property.Name}_Desc", setting.Info?.Description ?? string.Empty)))
 					{
-						component.tooltip = setting.Info?.Description;
+						component.tooltip = Locale.Get($"Opt_{setting.Property.Name}_Desc", setting.Info?.Description ?? string.Empty);
 					}
 				}
 			}
 		}
+                AddLanguageSelector();
 
-		var resetButton = _panel.AddUIComponent<SlickButton>();
+                var resetButton = _panel.AddUIComponent<SlickButton>();
 		resetButton.size = new Vector2(230, 30);
 		resetButton.relativePosition = new Vector2(32 + (2 * Margin), yPos - 50);
-		resetButton.text = "Reset all General settings";
+		resetButton.text = Locale.Get("Btn_ResetGeneral", "Reset all General settings");
 		resetButton.SetIcon("I_Undo.png");
 		resetButton.eventClicked += ResetButton_eventClicked;
 	}
@@ -91,7 +94,7 @@ internal class GeneralOptions : OptionsPanelBase
 
 		if (setting.Property.PropertyType == typeof(string))
 		{
-			var textfield = AddTextField(setting.Info.Name, getValue<string>(setting.Property));
+			var textfield = AddTextField(Locale.Get($"Opt_{setting.Property.Name}_Name", setting.Info.Name), getValue<string>(setting.Property));
 
 			textfield.eventTextChanged += (s, v) => setSettingValue(setting.Property, v);
 
@@ -106,7 +109,7 @@ internal class GeneralOptions : OptionsPanelBase
 		{
 			var enumVales = getEnumValues(setting.Property.PropertyType);
 
-			var dropDown = AddDropdown(setting.Info.Name, enumVales.Values.ToArray(), enumVales.Keys.ToList().IndexOf(getValue<int>(setting.Property)));
+			var dropDown = AddDropdown(Locale.Get($"Opt_{setting.Property.Name}_Name", setting.Info.Name), enumVales.Values.ToArray(), enumVales.Keys.ToList().IndexOf(getValue<int>(setting.Property)));
 
 			dropDown.eventSelectedIndexChanged += (s, v) => setSettingValue(setting.Property, enumVales.Keys.ToList()[v]);
 
@@ -119,7 +122,7 @@ internal class GeneralOptions : OptionsPanelBase
 
 		if (setting.Property.PropertyType == typeof(bool))
 		{
-			var checkbox = AddCheckbox(setting.Info.Name, getValue<bool>(setting.Property));
+			var checkbox = AddCheckbox(Locale.Get($"Opt_{setting.Property.Name}_Name", setting.Info.Name), getValue<bool>(setting.Property));
 
 			checkbox.eventCheckChanged += (s, v) => setSettingValue(setting.Property, v);
 
@@ -135,7 +138,7 @@ internal class GeneralOptions : OptionsPanelBase
 		if (setting.Property.PropertyType == typeof(float) || setting.Property.PropertyType == typeof(int))
 		{
 			yPos += 3;
-			var slider = AddSlider(setting.Info.Name, setting.Info.MinValue, setting.Info.MaxValue, setting.Info.Step, getValue<float>(setting.Property), setting.Info.MeasurementUnit);
+			var slider = AddSlider(Locale.Get($"Opt_{setting.Property.Name}_Name", setting.Info.Name), setting.Info.MinValue, setting.Info.MaxValue, setting.Info.Step, getValue<float>(setting.Property), setting.Info.MeasurementUnit);
 
 			slider.eventValueChanged += (s, v) => setSettingValue(setting.Property, v);
 
@@ -156,4 +159,87 @@ internal class GeneralOptions : OptionsPanelBase
 
 		static Dictionary<int, string> getEnumValues(Type enumType) => Enum.GetValues(enumType).Cast<object>().ToDictionary(x => (int)x, x => x.ToString().FormatWords());
 	}
+
+
+        private sealed class LanguageOption
+        {
+                public string Code { get; set; }
+                public string Label { get; set; }
+
+                public LanguageOption(string code, string label)
+                {
+                        Code = code;
+                        Label = label;
+                }
+        }
+
+                        private void AddLanguageSelector()
+        {
+                yPos += 28;
+
+                var title = _panel.AddUIComponent<UILabel>();
+                title.text = Locale.Get("Opt_Language_Category", "LANGUAGE").ToUpper();
+                title.textScale = 1.4F;
+                title.font = UIFonts.SemiBold;
+                title.autoSize = true;
+                title.relativePosition = new Vector2(32 + (2 * Margin), yPos);
+
+                yPos += 44;
+
+                var entries = new List<LanguageOption>
+                {
+                        new LanguageOption(string.Empty, Locale.Get("Opt_Language_GameDefault", "Game Default (Automatic)")),
+                        new LanguageOption("en-US", "English"),
+                        new LanguageOption("pt-BR", "Português (Brasil)"),
+                        new LanguageOption("es", "Español"),
+                        new LanguageOption("it", "Italiano")
+                };
+
+                var currentLocale = ModsCommon.BaseSettings<BlankRoadBuilderMod>.Locale.value ?? string.Empty;
+                var selectedIndex = entries.FindIndex(e => string.Equals(e.Code, currentLocale, StringComparison.OrdinalIgnoreCase));
+                if (selectedIndex < 0)
+                        selectedIndex = 0;
+
+                var labels = entries.Select(e => e.Label).ToArray();
+                var dropDown = AddDropdown(Locale.Get("Opt_Language_Name", "Language"), labels, selectedIndex);
+                dropDown.relativePosition = new Vector2(32 + (2 * Margin), dropDown.relativePosition.y);
+                dropDown.tooltip = Locale.Get("Opt_Language_Desc", "Choose a specific language for Road Builder or follow the game language.");
+
+                dropDown.eventSelectedIndexChanged += (s, idx) =>
+                {
+                        if (idx < 0 || idx >= entries.Count)
+                                return;
+
+                        var chosenCode = entries[idx].Code;
+                        ModsCommon.BaseSettings<BlankRoadBuilderMod>.Locale.value = chosenCode;
+
+                        var modInstance = SingletonMod<BlankRoadBuilderMod>.Instance;
+                        modInstance?.ChangeLocale();
+
+                        if (modInstance?.Culture != null)
+                        {
+                                BlankRoadBuilder.Localize.Culture = modInstance.Culture;
+                        }
+                        else if (string.IsNullOrEmpty(chosenCode))
+                        {
+                                BlankRoadBuilder.Localize.Culture = CultureInfo.CurrentUICulture;
+                        }
+                        else
+                        {
+                                try
+                                {
+                                        BlankRoadBuilder.Localize.Culture = new CultureInfo(chosenCode);
+                                }
+                                catch { }
+                        }
+                };
+
+                yPos += 62;
+        }
 }
+
+
+
+
+
+

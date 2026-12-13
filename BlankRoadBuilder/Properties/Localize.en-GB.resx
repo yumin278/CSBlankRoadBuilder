@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -117,4 +117,28 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="Mod_WhatsNewMessage1_6_0" xml:space="preserve">
+    <value>[NEW] Added a manual Language selector dropdown in Road Builder's General options (Game Default, English, Português, Español, Italiano).
+[NEW] Added modular multi-language support (ES and IT) to Road Builder and Thumbnail Maker.
+[NEW] Added automatic language synchronization between Cities: Skylines and Thumbnail Maker (--lang).
+[UPDATED] Expanded Portuguese (Brazil) localization and updated 1.6.0 release notes for Road Builder and Thumbnail Maker.</value>
+  </data>
+  <data name="Mod_WhatsNewMessage1_5_1" xml:space="preserve">
+    <value>[NEW] Local build and localization adaptation starting from 1.5.1 (PT-BR translation of Thumbnail Maker UI, lane cards, options, and build/export pipeline to RoadBuilderData).</value>
+  </data>
+  <data name="Opt_Language_Desc" xml:space="preserve">
+    <value>Choose a specific language for Road Builder or follow the game language.</value>
+  </data>
+  <data name="Opt_Language_Name" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Opt_Language_GameDefault" xml:space="preserve">
+    <value>Game Default (Automatic)</value>
+  </data>
+  <data name="Opt_Language_Category" xml:space="preserve">
+    <value>LANGUAGE</value>
+  </data>
+  <data name="Tab_General" xml:space="preserve">
+    <value>General</value>
+  </data>
 </root>

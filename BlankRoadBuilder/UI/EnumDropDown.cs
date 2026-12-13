@@ -16,7 +16,7 @@ public class EnumDropDown<EnumType> : CustomUIDropDown<EnumType> where EnumType 
 	{
 		foreach (EnumType item in Enum.GetValues(typeof(EnumType)))
 		{
-			AddItem(item, item.ToString().FormatWords());
+			AddItem(item, Locale.Get($"Enum_{typeof(EnumType).Name}_{item}", item.ToString().FormatWords()));
 		}
 
 		selectedIndex = 0;
@@ -86,3 +86,4 @@ public class CustomUIDropDown<ValueType> : UIDropDown<ValueType>
 		hoveredBgColor = new Color32(179, 188, 203, 255);
 	}
 }
+

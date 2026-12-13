@@ -100,16 +100,16 @@ internal class LineMarkingOptionControl : CustomMarkingOptionControl<LineDropDow
 	{
 		return key switch
 		{
-			GenericMarkingType.End => "Border",
-			GenericMarkingType.Parking => "Parking",
-			GenericMarkingType.Normal | GenericMarkingType.Soft => "Separator",
-			GenericMarkingType.Normal | GenericMarkingType.Hard => "Strict Separator",
-			GenericMarkingType.Flipped | GenericMarkingType.Hard => "Divider",
-			GenericMarkingType.Flipped | GenericMarkingType.End => "Center",
-			GenericMarkingType.Normal | GenericMarkingType.Bike => "Bike Separator",
-			GenericMarkingType.Flipped | GenericMarkingType.Bike => "Bike Divider",
-			GenericMarkingType.Normal | GenericMarkingType.Tram => "Tram Separator",
-			GenericMarkingType.Flipped | GenericMarkingType.Tram => "Tram Divider",
+			GenericMarkingType.End => BlankRoadBuilder.Util.Locale.Get("Mark_Border", "Border"),
+			GenericMarkingType.Parking => BlankRoadBuilder.Util.Locale.Get("Mark_Parking", "Parking"),
+			GenericMarkingType.Normal | GenericMarkingType.Soft => BlankRoadBuilder.Util.Locale.Get("Mark_Separator", "Separator"),
+			GenericMarkingType.Normal | GenericMarkingType.Hard => BlankRoadBuilder.Util.Locale.Get("Mark_StrictSeparator", "Strict Separator"),
+			GenericMarkingType.Flipped | GenericMarkingType.Hard => BlankRoadBuilder.Util.Locale.Get("Mark_Divider", "Divider"),
+			GenericMarkingType.Flipped | GenericMarkingType.End => BlankRoadBuilder.Util.Locale.Get("Mark_Center", "Center"),
+			GenericMarkingType.Normal | GenericMarkingType.Bike => BlankRoadBuilder.Util.Locale.Get("Mark_BikeSeparator", "Bike Separator"),
+			GenericMarkingType.Flipped | GenericMarkingType.Bike => BlankRoadBuilder.Util.Locale.Get("Mark_BikeDivider", "Bike Divider"),
+			GenericMarkingType.Normal | GenericMarkingType.Tram => BlankRoadBuilder.Util.Locale.Get("Mark_TramSeparator", "Tram Separator"),
+			GenericMarkingType.Flipped | GenericMarkingType.Tram => BlankRoadBuilder.Util.Locale.Get("Mark_TramDivider", "Tram Divider"),
 			_ => key.ToString(),
 		};
 	}
@@ -118,17 +118,18 @@ internal class LineMarkingOptionControl : CustomMarkingOptionControl<LineDropDow
 	{
 		return key switch
 		{
-			GenericMarkingType.End => "Used between two different lane types",
-			GenericMarkingType.Parking => "Used between a parking and vehicle lane",
-			GenericMarkingType.Normal | GenericMarkingType.Soft => "Used between two vehicle lanes going in the same direction",
-			GenericMarkingType.Normal | GenericMarkingType.Hard => "Used between two different vehicle lanes types going in the same direction",
-			GenericMarkingType.Flipped | GenericMarkingType.Hard => "Used between two vehicle lanes going in the opposite direction",
-			GenericMarkingType.Flipped | GenericMarkingType.End => "Used between a vehicle lane and a filler on its left",
-			GenericMarkingType.Normal | GenericMarkingType.Bike => "Used between two bike lanes going in the same direction",
-			GenericMarkingType.Flipped | GenericMarkingType.Bike => "Used between two bike lanes going in the opposite direction",
-			GenericMarkingType.Normal | GenericMarkingType.Tram => "Used between two tram lanes going in the same direction",
-			GenericMarkingType.Flipped | GenericMarkingType.Tram => "Used between two tram lanes going in the opposite direction",
+			GenericMarkingType.End => BlankRoadBuilder.Util.Locale.Get("Mark_BorderDesc", "Used between two different lane types"),
+			GenericMarkingType.Parking => BlankRoadBuilder.Util.Locale.Get("Mark_ParkingDesc", "Used between a parking and vehicle lane"),
+			GenericMarkingType.Normal | GenericMarkingType.Soft => BlankRoadBuilder.Util.Locale.Get("Mark_SeparatorDesc", "Used between two vehicle lanes going in the same direction"),
+			GenericMarkingType.Normal | GenericMarkingType.Hard => BlankRoadBuilder.Util.Locale.Get("Mark_StrictSeparatorDesc", "Used between two different vehicle lanes types going in the same direction"),
+			GenericMarkingType.Flipped | GenericMarkingType.Hard => BlankRoadBuilder.Util.Locale.Get("Mark_DividerDesc", "Used between two vehicle lanes going in the opposite direction"),
+			GenericMarkingType.Flipped | GenericMarkingType.End => BlankRoadBuilder.Util.Locale.Get("Mark_CenterDesc", "Used between a vehicle lane and a filler on its left"),
+			GenericMarkingType.Normal | GenericMarkingType.Bike => BlankRoadBuilder.Util.Locale.Get("Mark_BikeSeparatorDesc", "Used between two bike lanes going in the same direction"),
+			GenericMarkingType.Flipped | GenericMarkingType.Bike => BlankRoadBuilder.Util.Locale.Get("Mark_BikeDividerDesc", "Used between two bike lanes going in the opposite direction"),
+			GenericMarkingType.Normal | GenericMarkingType.Tram => BlankRoadBuilder.Util.Locale.Get("Mark_TramSeparatorDesc", "Used between two tram lanes going in the same direction"),
+			GenericMarkingType.Flipped | GenericMarkingType.Tram => BlankRoadBuilder.Util.Locale.Get("Mark_TramDividerDesc", "Used between two tram lanes going in the opposite direction"),
 			_ => string.Empty,
 		};
 	}
 }
+

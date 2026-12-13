@@ -253,7 +253,7 @@ public class SelectPillarProperty : SelectPrefabProperty<BuildingInfo, PillarPan
 
 public class SelectPropPopup : SearchPopup<PropInfo, PropEntity>
 {
-	protected override string NotFoundText => "Nothing Found";
+	protected override string NotFoundText => Locale.Get("Lbl_NothingFound", "Nothing Found");
 	private static string SearchText { get; set; } = string.Empty;
 	public override void Init(IEnumerable<PropInfo> values, Func<PropInfo, bool>? selector = null)
 	{
@@ -272,7 +272,7 @@ public class SelectPropPopup : SearchPopup<PropInfo, PropEntity>
 }
 public class SelectTreePopup : SearchPopup<TreeInfo, TreeEntity>
 {
-	protected override string NotFoundText => "Nothing Found";
+	protected override string NotFoundText => Locale.Get("Lbl_NothingFound", "Nothing Found");
 	private static string SearchText { get; set; } = string.Empty;
 	public override void Init(IEnumerable<TreeInfo> values, Func<TreeInfo, bool>? selector = null)
 	{
@@ -291,7 +291,7 @@ public class SelectTreePopup : SearchPopup<TreeInfo, TreeEntity>
 }
 public class SelectPillarPopup : SearchPopup<BuildingInfo, PillarEntity>
 {
-	protected override string NotFoundText => "Nothing Found";
+	protected override string NotFoundText => Locale.Get("Lbl_NothingFound", "Nothing Found");
 	private static string SearchText { get; set; } = string.Empty;
 	public override void Init(IEnumerable<BuildingInfo> values, Func<BuildingInfo, bool>? selector = null)
 	{
@@ -380,7 +380,7 @@ public abstract class PrefabPanel<PrefabType> : CustomUIPanel, IReusable
 
 	public void DeInit()
 	{
-		Title.text = "Not Set";
+		Title.text = Locale.Get("Lbl_NotSet", "Not Set");
 		Screenshot.atlas = null;
 		Screenshot.backgroundSprite = string.Empty;
 	}
@@ -401,7 +401,7 @@ public abstract class PrefabPanel<PrefabType> : CustomUIPanel, IReusable
 			Screenshot.backgroundSprite = string.Empty;
 			Screenshot.isVisible = false;
 			autoLayoutPadding = new RectOffset(8, 8, 5, 5);
-			Title.text = "Not Set";
+			Title.text = Locale.Get("Lbl_NotSet", "Not Set");
 		}
 
 		SetPosition();

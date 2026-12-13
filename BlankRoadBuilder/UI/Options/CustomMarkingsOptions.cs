@@ -3,7 +3,7 @@
 namespace BlankRoadBuilder.UI.Options;
 internal class IMTOptionsPanel : OptionsPanelBase
 {
-	public override string TabName { get; } = "IMT Markings";
+	public override string TabName { get; } = BlankRoadBuilder.Util.Locale.Get("Tab_IMTMarkings", "IMT Markings");
 
 	public IMTOptionsPanel(UITabstrip tabStrip, int tabIndex, int tabCount) : base(tabStrip, tabIndex, tabCount, 0)
 	{
@@ -19,7 +19,7 @@ internal class IMTOptionsPanel : OptionsPanelBase
 
 internal class VanillaOptionsPanel : OptionsPanelBase
 {
-	public override string TabName { get; } = "Vanilla Markings";
+	public override string TabName { get; } = BlankRoadBuilder.Util.Locale.Get("Tab_VanillaMarkings", "Vanilla Markings");
 
 	public VanillaOptionsPanel(UITabstrip tabStrip, int tabIndex, int tabCount) : base(tabStrip, tabIndex, tabCount, 0)
 	{

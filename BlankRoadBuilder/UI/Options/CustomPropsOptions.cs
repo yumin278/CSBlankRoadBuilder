@@ -13,7 +13,7 @@ using UnityEngine;
 namespace BlankRoadBuilder.UI.Options;
 internal class CustomPropsOptions : OptionsPanelBase
 {
-	public override string TabName { get; } = "Custom Props";
+	public override string TabName { get; } = Locale.Get("Tab_CustomProps", "Custom Props");
 
 	private readonly List<CustomPropOptionControl> Controls = new();
 	private UILabel blockPanel;
@@ -29,7 +29,7 @@ internal class CustomPropsOptions : OptionsPanelBase
 		var resetButton = _panel.AddUIComponent<SlickButton>();
 		resetButton.size = new Vector2(230, 30);
 		resetButton.relativePosition = new Vector2(_panel.width - resetButton.width - Margin, yPos + ((30 - 32) / 2));
-		resetButton.text = "Reset all prop settings";
+		resetButton.text = Locale.Get("Btn_ResetProps", "Reset all prop settings");
 		resetButton.SetIcon("I_Undo.png");
 		resetButton.eventClicked += ResetButton_eventClicked;
 
@@ -90,7 +90,7 @@ internal class CustomPropsOptions : OptionsPanelBase
 	private void GenerateBlockPanel()
 	{
 		blockPanel = _panel.parent.AddUIComponent<UILabel>();
-		blockPanel.text = "This section only works while in the editor or in-game";
+		blockPanel.text = Locale.Get("Msg_PropsInGameOnly", "This section only works while in the editor or in-game");
 		blockPanel.textScale = 1.4F;
 		blockPanel.textAlignment = UIHorizontalAlignment.Center;
 		blockPanel.textColor = new(229, 155, 49, 255);

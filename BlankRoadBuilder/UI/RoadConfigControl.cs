@@ -117,11 +117,11 @@ internal class RoadConfigControl : UISprite
 		if (AssetMatch == null)
 			_versionLabel.isVisible = false;
 		else if (!SingletonMod<BlankRoadBuilderMod>.Instance.Versions.Any(x => x.Date <= AssetMatch.DateGenerated.Date))
-			_versionLabel.text = "Road missing";
+			_versionLabel.text = Locale.Get("Card_RoadMissing", "Road missing");
 		else if (AssetMatch.DateGenerated >= BlankRoadBuilderMod.CurrentVersionDate)
-			_versionLabel.text = "Up to date";
+			_versionLabel.text = Locale.Get("Card_UpToDate", "Up to date");
 		else
-			_versionLabel.text = "Built with v" + SingletonMod<BlankRoadBuilderMod>.Instance.Versions.FirstOrDefault(x => x.Date <= AssetMatch.DateGenerated.Date).Number.GetString();
+			_versionLabel.text = Locale.Get("Card_BuiltWith", "Built with v") + SingletonMod<BlankRoadBuilderMod>.Instance.Versions.FirstOrDefault(x => x.Date <= AssetMatch.DateGenerated.Date).Number.GetString();
 
 		_roadNameLabel.text = RoadInfo.Name.Trim().RegexReplace("^RB\\w ", "")!.Replace(" ", " ");
 		_roadDateLabel.text = FileInfo?.LastWriteTime.ToRelatedString(true);
@@ -227,3 +227,4 @@ internal class RoadConfigControl : UISprite
 		return ResourceUtil.GetAtlas(baseText)!;
 	}
 }
+
