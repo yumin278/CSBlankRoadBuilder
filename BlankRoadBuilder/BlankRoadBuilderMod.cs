@@ -147,7 +147,7 @@ public class BlankRoadBuilderMod : BasePatcherMod<BlankRoadBuilderMod>
 			}
 			else
 			{
-				continueButton.tooltip = "Disable Road Builder to load into a save-game\r\nYou do not need the mod to use the roads you've generated";
+				continueButton.tooltip = Locale.Get("Menu_SaveDisabledTooltip", "Disable Road Builder to load into a save-game\r\nYou do not need the mod to use the roads you've generated");
 				continueButton.Disable();
 			}
 		}
@@ -162,10 +162,15 @@ public class BlankRoadBuilderMod : BasePatcherMod<BlankRoadBuilderMod>
 			}
 			else
 			{
-				loadGameButton.tooltip = "Disable Road Builder to load into a save-game\r\nYou do not need the mod to use the roads you've generated";
+				loadGameButton.tooltip = Locale.Get("Menu_SaveDisabledTooltip", "Disable Road Builder to load into a save-game\r\nYou do not need the mod to use the roads you've generated");
 				loadGameButton.Disable();
 			}
 		}
+	}
+
+	protected override void SetCulture(System.Globalization.CultureInfo culture)
+	{
+		BlankRoadBuilder.Localize.Culture = culture;
 	}
 
 	protected override bool PatchProcess()

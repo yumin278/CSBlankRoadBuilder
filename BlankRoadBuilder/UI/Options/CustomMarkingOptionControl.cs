@@ -113,8 +113,9 @@ internal abstract class CustomMarkingOptionControl<DropDown, EnumType> : UISprit
 		dashSpaceTB.size = new Vector2(100, 18);
 
 		lineWidthTB.AddLabel(Locale.Get("Mark_LineWidth", "Line Width"), SpriteAlignment.LeftCenter);
-		dashWidthTB.AddLabel(Locale.Get("Mark_DashWidth", "Dash Width"), SpriteAlignment.LeftCenter);
-		dashSpaceTB.AddLabel(Locale.Get("Mark_DashSpace", "Dash Space"), SpriteAlignment.LeftCenter);
+		var isFiller = typeof(EnumType) == typeof(BlankRoadBuilder.Domain.MarkingFillerType);
+		dashWidthTB.AddLabel(isFiller ? Locale.Get("Mark_FillerStripeWidth", "Stripe Width") : Locale.Get("Mark_DashLength", "Dash Length"), SpriteAlignment.LeftCenter);
+		dashSpaceTB.AddLabel(isFiller ? Locale.Get("Mark_FillerStripeStep", "Stripe Spacing") : Locale.Get("Mark_DashGap", "Dash Space"), SpriteAlignment.LeftCenter);
 		lineWidthTB.AddLabel("m", SpriteAlignment.RightCenter);
 		dashWidthTB.AddLabel("m", SpriteAlignment.RightCenter);
 		dashSpaceTB.AddLabel("m", SpriteAlignment.RightCenter);
