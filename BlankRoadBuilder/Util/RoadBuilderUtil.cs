@@ -163,7 +163,7 @@ public static class RoadBuilderUtil
 
 			if (elevation is ElevationType.Elevated or ElevationType.Bridge || !roadInfo.Lanes.Any(x => x.Decorations.HasFlag(LaneDecoration.Barrier)))
 			{
-				AddBridgeBarriersAndPillar(netInfo, roadInfo);
+				AddBridgeBarriersAndPillar(netInfo, roadInfo, elevation);
 			}
 
 			netInfo.m_lanes = roadInfo.Lanes.SelectMany(x =>
@@ -521,14 +521,14 @@ public static class RoadBuilderUtil
 			: (int)Math.Ceiling(pavementCost + (asphaltCost * elevationCost)) * 100;
 	}
 
-	private static void AddBridgeBarriersAndPillar(NetInfo netInfo, RoadInfo roadInfo)
+	private static void AddBridgeBarriersAndPillar(NetInfo netInfo, RoadInfo roadInfo, ElevationType elevation)
 	{
 		if (netInfo.m_netAI is not RoadBridgeAI bridgeAI)
 		{
 			return;
 		}
 
-		foreach (var p in _pillars)
+		foreach (var p in elevation == ElevationType.Bridge ? _bridgePillars : _pillars)
 		{
 			if (roadInfo.TotalWidth - 4.5F < p.Key)
 			{
@@ -536,6 +536,17 @@ public static class RoadBuilderUtil
 			}
 
 			var template = PropUtil.GetProp(p.Value);
+
+			if (template is BridgePillarProp && string.IsNullOrEmpty(template.PropName))
+			{
+				// The pillar was cleared in the Custom Props options: generate this elevation without pillars
+				bridgeAI.m_bridgePillarInfo = null;
+				bridgeAI.m_bridgePillarOffset = 0F;
+				bridgeAI.m_middlePillarInfo = null;
+				bridgeAI.m_middlePillarOffset = 0F;
+				break;
+			}
+
 			var pillar = (BuildingInfo?)template;
 
 			if (pillar != null && template is BridgePillarProp pillarProp)
@@ -547,6 +558,18 @@ public static class RoadBuilderUtil
 				break;
 			}
 		}
+
+		if (ModOptions.BridgeDeckDepthChanged)
+		{
+			// The game puts a pillar's top at (offset - 1) m below the road. Keep it from ending below a shallower deck
+			var minimumOffset = 1F - ModOptions.BridgeDeckDepth;
+
+			if (bridgeAI.m_bridgePillarInfo != null)
+				bridgeAI.m_bridgePillarOffset = Math.Max(bridgeAI.m_bridgePillarOffset, minimumOffset);
+
+			if (bridgeAI.m_middlePillarInfo != null)
+				bridgeAI.m_middlePillarOffset = Math.Max(bridgeAI.m_middlePillarOffset, minimumOffset);
+		}
 	}
 
 	private static readonly Dictionary<float, Prop> _pillars = new()
@@ -556,6 +579,15 @@ public static class RoadBuilderUtil
 		{ 24F, Prop.Pillar24m   },
 		{ 16F, Prop.Pillar16m   },
 		{  0F, Prop.PillarSmall },
+	};
+
+	private static readonly Dictionary<float, Prop> _bridgePillars = new()
+	{
+		{ 38F, Prop.BridgePillar38m   },
+		{ 30F, Prop.BridgePillar30m   },
+		{ 24F, Prop.BridgePillar24m   },
+		{ 16F, Prop.BridgePillar16m   },
+		{  0F, Prop.BridgePillarSmall },
 	};
 
 	private static void GenerateLaneWidthsAndPositions(RoadInfo roadInfo)

@@ -84,4 +84,10 @@ public enum Prop
 	TunnelExitProp,
 	TunnelVent,
 	PedestrianCrossingSign,
+
+	BridgePillarSmall,
+	BridgePillar16m,
+	BridgePillar24m,
+	BridgePillar30m,
+	BridgePillar38m,
 }

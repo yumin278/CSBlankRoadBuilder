@@ -114,6 +114,12 @@ public static class AssetUtil
 		}
 	}
 
+	/// <summary>Depth of the deck in the built-in elevated meshes (lowest vertex y).</summary>
+	public const float ElevatedMeshDepth = 3.394F;
+
+	/// <summary>How far the side of the built-in elevated deck sits past its top edge.</summary>
+	public const float ElevatedMeshSideOffset = 0.242F;
+
 	public static string[] Resize(string file, string name, RoadInfo road, ElevationType elevation, CurbType curb, bool inverted, bool tunnel)
 	{
 		var baseWidth = 8F;
@@ -172,7 +178,7 @@ public static class AssetUtil
 					}
 					else if (elevation is ElevationType.Elevated or ElevationType.Bridge)
 					{
-						xDiff += 0.8F;
+						xDiff += ModOptions.BridgeDeckOverhangValue;
 					}
 					else if (tunnel)
 					{
@@ -182,6 +188,12 @@ public static class AssetUtil
 					if (aPos > 0.1F)
 					{
 						xPos += xPos < 0 ? -xDiff : xDiff;
+					}
+
+					if (elevation is ElevationType.Elevated or ElevationType.Bridge && ModOptions.BridgeDeckDepthChanged && yPos < -0.3D)
+					{
+						// The built-in elevated mesh is ElevatedMeshDepth deep; scale everything below the road surface to the chosen depth
+						yPos *= ModOptions.BridgeDeckDepth / ElevatedMeshDepth;
 					}
 
 					if (yPos == 0D || (road.RoadType != RoadType.Road && curb != CurbType.TR && Math.Round(yPos, 2) == -0.3D))
