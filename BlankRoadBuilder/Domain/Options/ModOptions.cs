@@ -86,6 +86,63 @@ public static class ModOptions
 	[ModOptions(DESIGN, DefaultBridgeDeckDepth, "Bridge deck depth", "Depth of the bridge deck below the road surface. Pillars are raised to meet a shallower deck.", 0.5F, 6F, 0.01F, "m")]
 	public static float BridgeDeckDepth { get => _bridgeDeckDepth; set => _bridgeDeckDepth.value = value; }
 
+	/// <summary>
+	/// A SavedValue looks up its settings file once, on first use. If that happens while the file is not registered,
+	/// it keeps a null file and silently stops loading and saving. Rebind any such value to the registered file and log the result.
+	/// </summary>
+	public static void EnsureSettingsBound(string reason)
+	{
+		try
+		{
+			var fileField = typeof(SavedValue).GetField("m_SettingsFile", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+			var syncedField = typeof(SavedValue).GetField("m_Synced", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+			var registered = GameSettings.FindSettingsFileByName(nameof(BlankRoadBuilder)) != null;
+			var rebound = new System.Collections.Generic.List<string>();
+
+			foreach (var field in typeof(ModOptions).GetFields(System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic))
+			{
+				if (field.GetValue(null) is not SavedValue saved || fileField == null || syncedField == null)
+					continue;
+
+				if (fileField.GetValue(saved) == null && (bool)syncedField.GetValue(saved))
+				{
+					syncedField.SetValue(saved, false);
+					rebound.Add(saved.name);
+				}
+			}
+
+			UnityEngine.Debug.Log($"[RB settings] {reason}: file registered={registered}, rebound {rebound.Count} value(s){(rebound.Count > 0 ? ": " + string.Join(", ", rebound.ToArray()) : "")}");
+		}
+		catch (System.Exception ex)
+		{
+			UnityEngine.Debug.Log($"[RB settings] {reason}: rebind failed: {ex}");
+		}
+	}
+
+	/// <summary>Logs a setting's value and whether it is bound to the registered settings file, so a change can be saved.</summary>
+	public static void LogSettingState(string propertyName)
+	{
+		try
+		{
+			var fileField = typeof(SavedValue).GetField("m_SettingsFile", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+
+			foreach (var field in typeof(ModOptions).GetFields(System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic))
+			{
+				if (field.GetValue(null) is SavedValue saved && saved.name.TrimStart('_').Equals(propertyName, System.StringComparison.OrdinalIgnoreCase))
+				{
+					UnityEngine.Debug.Log($"[RB settings] {propertyName} = {saved} | bound to settings file={(fileField?.GetValue(saved) != null)}");
+					return;
+				}
+			}
+
+			UnityEngine.Debug.Log($"[RB settings] {propertyName} changed (backing field name differs from the property name)");
+		}
+		catch (System.Exception ex)
+		{
+			UnityEngine.Debug.Log($"[RB settings] {propertyName}: state log failed: {ex}");
+		}
+	}
+
 	public const float DefaultBridgeDeckOverhang = 0.8F;
 	public const float DefaultBridgeDeckDepth = 3.39F;
 
