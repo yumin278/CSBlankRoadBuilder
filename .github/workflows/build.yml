@@ -1,0 +1,88 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Road Builder
+    runs-on: windows-latest
+
+    env:
+      Project_File: BlankRoadBuilder/BlankRoadBuilder.csproj
+      Configuration: Stable Release
+      DependenciesDir: dependencies
+      # Game and Adaptive Networks assemblies the project references without a HintPath.
+      # They are resolved through the csproj's $(CitiesSkylinesBinaries) search path.
+      Required_Dlls: Assembly-CSharp.dll ColossalManaged.dll ICities.dll UnityEngine.dll AdaptiveRoads.dll PrefabMetadata.dll PrefabMetadataAPI.dll
+
+    steps:
+      - name: Get sources
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Check that the CSBINARIES_PAT secret is set
+        shell: pwsh
+        env:
+          CSBINARIES_PAT: ${{ secrets.CSBINARIES_PAT }}
+        run: |
+          if ([string]::IsNullOrEmpty($env:CSBINARIES_PAT)) {
+            Write-Output "::error::Secret CSBINARIES_PAT is missing. Add a token that can read yumin278/CSBinaries under Settings > Secrets and variables > Actions."
+            exit 1
+          }
+          Write-Output "CSBINARIES_PAT is set."
+
+      - name: Get referenced binaries from yumin278/CSBinaries
+        uses: actions/checkout@v4
+        with:
+          repository: yumin278/CSBinaries
+          path: ${{ env.DependenciesDir }}
+          token: ${{ secrets.CSBINARIES_PAT }}
+
+      - name: Check referenced binaries
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:GITHUB_WORKSPACE $env:DependenciesDir
+          Write-Output "Files in ${dir}:"
+          Get-ChildItem -Path $dir -File | Format-Table Name, Length -AutoSize | Out-String | Write-Output
+          $missing = @()
+          foreach ($dll in $env:Required_Dlls.Split(' ')) {
+            if (-not (Test-Path (Join-Path $dir $dll))) { $missing += $dll }
+          }
+          if ($missing.Count -gt 0) {
+            Write-Output "::error::Missing in the root of yumin278/CSBinaries: $($missing -join ', ')"
+            exit 1
+          }
+          Write-Output "All referenced binaries found."
+
+      - name: Set up MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build
+        shell: pwsh
+        run: |
+          $deps = Join-Path $env:GITHUB_WORKSPACE $env:DependenciesDir
+          msbuild "$env:Project_File" /restore /m /verbosity:normal `
+            "/p:Configuration=$env:Configuration" `
+            "/p:CitiesSkylinesBinaries=$deps" `
+            "/flp:logfile=build.log;verbosity=normal"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Upload build output
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: RoadBuilder-${{ github.sha }}
+          path: BlankRoadBuilder/bin/${{ env.Configuration }}/
+          if-no-files-found: error
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log-${{ github.sha }}
+          path: build.log
+          if-no-files-found: warn

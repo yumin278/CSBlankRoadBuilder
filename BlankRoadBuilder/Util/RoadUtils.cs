@@ -99,6 +99,21 @@ public static class RoadUtils
 		return dic;
 	}
 
+	public static object? GetNetAi(NetInfo info, string fieldName)
+	{
+		if (info == null)
+			return null;
+
+		var component = info.GetComponent<NetAI>();
+
+		if (component == null)
+			return null;
+
+		var field = component.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.Public);
+
+		return field?.GetValue(component);
+	}
+
 	public static void SetNetAi(NetInfo info, string fieldName, object? value)
 	{
 		if (info == null)

@@ -867,19 +867,19 @@
     <value>無軌電車站（小型）</value>
   </data>
   <data name="Enum_Prop_PillarSmall" xml:space="preserve">
-    <value>小型橋墩</value>
+    <value>高架用橋墩（小型）</value>
   </data>
   <data name="Enum_Prop_Pillar16m" xml:space="preserve">
-    <value>16 m 橋墩</value>
+    <value>高架用橋墩（16 m）</value>
   </data>
   <data name="Enum_Prop_Pillar24m" xml:space="preserve">
-    <value>24 m 橋墩</value>
+    <value>高架用橋墩（24 m）</value>
   </data>
   <data name="Enum_Prop_Pillar30m" xml:space="preserve">
-    <value>30 m 橋墩</value>
+    <value>高架用橋墩（30 m）</value>
   </data>
   <data name="Enum_Prop_Pillar38m" xml:space="preserve">
-    <value>38 m 橋墩</value>
+    <value>高架用橋墩（38 m）</value>
   </data>
   <data name="Enum_Prop_YieldSign" xml:space="preserve">
     <value>讓路標誌</value>
@@ -1051,5 +1051,38 @@
   </data>
   <data name="Mark_FillerStripeStep" xml:space="preserve">
     <value>條帶間距</value>
+  </data>
+  <data name="Opt_BridgeDeckOverhang_Name" xml:space="preserve">
+    <value>橋面外伸寬度</value>
+  </data>
+  <data name="Opt_BridgeDeckOverhang_Desc" xml:space="preserve">
+    <value>高架道路與橋梁的橋面在道路兩側外緣之外各延伸的距離。</value>
+  </data>
+  <data name="Opt_ElevatedDeckDepth_Name" xml:space="preserve">
+    <value>高架橋面厚度</value>
+  </data>
+  <data name="Opt_ElevatedDeckDepth_Desc" xml:space="preserve">
+    <value>高架橋面在路面以下的深度。橋面較薄時，橋墩會抬高以接合橋面。</value>
+  </data>
+  <data name="Opt_BridgeDeckDepth_Name" xml:space="preserve">
+    <value>橋梁橋面厚度</value>
+  </data>
+  <data name="Opt_BridgeDeckDepth_Desc" xml:space="preserve">
+    <value>橋梁橋面在路面以下的深度。橋面較薄時，橋墩會抬高以接合橋面。</value>
+  </data>
+  <data name="Enum_Prop_BridgePillarSmall" xml:space="preserve">
+    <value>橋梁用橋墩（小型）</value>
+  </data>
+  <data name="Enum_Prop_BridgePillar16m" xml:space="preserve">
+    <value>橋梁用橋墩（16 m）</value>
+  </data>
+  <data name="Enum_Prop_BridgePillar24m" xml:space="preserve">
+    <value>橋梁用橋墩（24 m）</value>
+  </data>
+  <data name="Enum_Prop_BridgePillar30m" xml:space="preserve">
+    <value>橋梁用橋墩（30 m）</value>
+  </data>
+  <data name="Enum_Prop_BridgePillar38m" xml:space="preserve">
+    <value>橋梁用橋墩（38 m）</value>
   </data>
 </root>

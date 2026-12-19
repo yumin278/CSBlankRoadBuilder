@@ -77,6 +77,27 @@ public static class ModOptions
 	[ModOptions(DESIGN, 3F, "Minimum crossing distance for pedestrian traffic light", "Determines the minimum crossing distance needed for a pedestrian traffic light to appear, non-inclusive.", 0F, 24, 0.1F, "m")]
 	public static float MinimumDistanceForPedLight { get => _minimumDistanceForPedLight; set => _minimumDistanceForPedLight.value = value; }
 
+	[ModOptions(DESIGN, DefaultBridgeDeckOverhang, "Bridge deck overhang", "How far the elevated and bridge deck reaches past the road's outer edge on each side.", -1F, 3F, 0.01F, "m")]
+	public static float BridgeDeckOverhang { get => _bridgeDeckOverhang; set => _bridgeDeckOverhang.value = value; }
+
+	[ModOptions(DESIGN, DefaultBridgeDeckDepth, "Elevated deck depth", "Depth of the elevated deck below the road surface. Pillars are raised to meet a shallower deck.", 0.5F, 6F, 0.01F, "m")]
+	public static float ElevatedDeckDepth { get => _elevatedDeckDepth; set => _elevatedDeckDepth.value = value; }
+
+	[ModOptions(DESIGN, DefaultBridgeDeckDepth, "Bridge deck depth", "Depth of the bridge deck below the road surface. Pillars are raised to meet a shallower deck.", 0.5F, 6F, 0.01F, "m")]
+	public static float BridgeDeckDepth { get => _bridgeDeckDepth; set => _bridgeDeckDepth.value = value; }
+
+	public const float DefaultBridgeDeckOverhang = 0.8F;
+	public const float DefaultBridgeDeckDepth = 3.39F;
+
+	/// <summary>Deck overhang to use in meshes. Values that round to the default return the exact default, so default settings generate the same meshes as before.</summary>
+	public static float BridgeDeckOverhangValue => System.Math.Abs(BridgeDeckOverhang - DefaultBridgeDeckOverhang) < 0.005F ? DefaultBridgeDeckOverhang : BridgeDeckOverhang;
+
+	/// <summary>Deck depth chosen for the elevated or bridge elevation.</summary>
+	public static float DeckDepth(ElevationType elevation) => elevation == ElevationType.Bridge ? BridgeDeckDepth : ElevatedDeckDepth;
+
+	/// <summary>True when the deck depth for this elevation differs from the depth of the built-in elevated mesh.</summary>
+	public static bool DeckDepthChanged(ElevationType elevation) => elevation is ElevationType.Elevated or ElevationType.Bridge && System.Math.Abs(DeckDepth(elevation) - DefaultBridgeDeckDepth) >= 0.005F;
+
 	[ModOptions(DESIGN, (int)TramTracks.Rev0, "Default Tram tracks", "Changes the default style of tracks used for Trams, other options will remain available with AN toggles")]
 	public static TramTracks TramTracks { get => (TramTracks)_tramTracks.value; set => _tramTracks.value = (int)value; }
 
@@ -129,6 +150,9 @@ public static class ModOptions
 	private static readonly SavedFloat _minimumStopDistance = new(nameof(_minimumStopDistance), nameof(BlankRoadBuilder), 3F);
 	private static readonly SavedFloat _minimumDistanceForPedLight = new(nameof(_minimumDistanceForPedLight), nameof(BlankRoadBuilder), 3F);
 	private static readonly SavedFloat _busBaySize = new(nameof(_busBaySize), nameof(BlankRoadBuilder), 9);
+	private static readonly SavedFloat _bridgeDeckOverhang = new(nameof(_bridgeDeckOverhang), nameof(BlankRoadBuilder), DefaultBridgeDeckOverhang);
+	private static readonly SavedFloat _elevatedDeckDepth = new(nameof(_elevatedDeckDepth), nameof(BlankRoadBuilder), DefaultBridgeDeckDepth);
+	private static readonly SavedFloat _bridgeDeckDepth = new(nameof(_bridgeDeckDepth), nameof(BlankRoadBuilder), DefaultBridgeDeckDepth);
 
 	private static readonly SavedInt _markingsStyle = new(nameof(_markingsStyle), nameof(BlankRoadBuilder), (int)MarkingStyle.Vanilla);
 	private static readonly SavedInt _tramTracks = new(nameof(_tramTracks), nameof(BlankRoadBuilder), (int)TramTracks.Rev0);
