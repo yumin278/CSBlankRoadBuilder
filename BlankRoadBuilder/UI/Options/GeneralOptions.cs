@@ -155,12 +155,7 @@ internal class GeneralOptions : OptionsPanelBase
 
 		static t? getValue<t>(PropertyInfo property) => (t)property.GetValue(null, null);
 
-		static void setSettingValue(PropertyInfo property, object value)
-		{
-			property.SetValue(null, property.PropertyType.IsEnum ? Enum.ToObject(property.PropertyType, value) : Convert.ChangeType(value, property.PropertyType), null);
-
-			ModOptions.LogSettingState(property.Name);
-		}
+		static void setSettingValue(PropertyInfo property, object value) => property.SetValue(null, property.PropertyType.IsEnum ? Enum.ToObject(property.PropertyType, value) : Convert.ChangeType(value, property.PropertyType), null);
 
 		static Dictionary<int, string> getEnumValues(Type enumType) => Enum.GetValues(enumType).Cast<object>().ToDictionary(x => (int)x, x => x.ToString().FormatWords());
 	}

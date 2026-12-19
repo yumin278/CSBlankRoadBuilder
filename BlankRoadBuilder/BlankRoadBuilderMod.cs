@@ -1,6 +1,5 @@
 using AdaptiveRoads.UI.RoadEditor;
 
-using BlankRoadBuilder.Domain.Options;
 using BlankRoadBuilder.UI;
 using BlankRoadBuilder.Util;
 using BlankRoadBuilder.UI.Options;
@@ -185,14 +184,10 @@ public class BlankRoadBuilderMod : BasePatcherMod<BlankRoadBuilderMod>
 		{
 			GameSettings.AddSettingsFile(new SettingsFile[] { new SettingsFile() { fileName = nameof(BlankRoadBuilder) } });
 		}
-
-		ModOptions.EnsureSettingsBound("settings file registered");
 	}
 
 	protected override void GetSettings(UIHelperBase helper)
 	{
-		ModOptions.EnsureSettingsBound("options page opened");
-
 		var s_optionsParentPanel = ((UIHelper)helper).self as UIScrollablePanel;
 
 		if (s_optionsParentPanel == null)
