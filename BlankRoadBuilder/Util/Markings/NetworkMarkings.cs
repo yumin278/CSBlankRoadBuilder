@@ -342,6 +342,12 @@ public static class NetworkMarkings
 		}
 
 		var mesh = GenerateMesh(fillerMarking, null, null, GetName(fillerMarking), elevationType, inverted: inverted);
+		var asphaltSurface = fillerMarking.Helper && IsOuterSidewalkOnAsphaltSide(fillerMarking.Lanes.First(), elevationType);
+
+		if (asphaltSurface)
+		{
+			Debug.Log($"[RB] Elevated Step on outer sidewalk lane {fillerMarking.Lanes.First()} ({elevationType}) uses the asphalt side texture");
+		}
 
 		GenerateTexture(
 			fillerMarking.Lanes.First(),
@@ -353,7 +359,8 @@ public static class NetworkMarkings
 			filler?.Color ?? default,
 			filler?.MarkingStyle == MarkingFillerType.Dashed ? MarkingLineType.Dashed : MarkingLineType.Solid,
 			filler?.DashLength ?? default,
-			filler?.DashSpace ?? default);
+			filler?.DashSpace ?? default,
+			asphaltSurface);
 
 		var shader = fillerMarking.Type switch
 		{
@@ -376,6 +383,40 @@ public static class NetworkMarkings
 		}
 
 		return segment;
+	}
+
+	/// <summary>
+	/// True for a sidewalk lane outside the outermost curbs when the road's side texture
+	/// for this elevation is asphalt. Medians and lanes between the curbs are excluded.
+	/// </summary>
+	private static bool IsOuterSidewalkOnAsphaltSide(LaneInfo lane, ElevationType elevationType)
+	{
+		var road = lane.Road;
+
+		if (road?.Lanes is null || !lane.Tags.HasFlag(LaneTag.Sidewalk))
+		{
+			return false;
+		}
+
+		var asphaltSide = elevationType == ElevationType.Basic
+			? road.SideTexture == TextureType.Asphalt
+			: elevationType <= ElevationType.Bridge && road.BridgeSideTexture == BridgeTextureType.Asphalt;
+
+		if (!asphaltSide)
+		{
+			return false;
+		}
+
+		var index = road.Lanes.IndexOf(lane);
+		var firstCurb = road.Lanes.FindIndex(x => x.Type == LaneType.Curb);
+		var lastCurb = road.Lanes.FindLastIndex(x => x.Type == LaneType.Curb);
+
+		if (index < 0 || firstCurb < 0 || firstCurb == lastCurb)
+		{
+			return false;
+		}
+
+		return index <= firstCurb || index >= lastCurb;
 	}
 
 	private static string GetName(FillerMarking fillerMarking)
@@ -410,7 +451,7 @@ public static class NetworkMarkings
 		return segment;
 	}
 
-	private static void GenerateTexture(LaneInfo? lane, bool filler, bool crosswalk, string name, LaneDecoration decoration, ElevationType elevationType, Color32 color = default, MarkingLineType style = default, float dashLength = 0F, float dashSpace = 0F)
+	private static void GenerateTexture(LaneInfo? lane, bool filler, bool crosswalk, string name, LaneDecoration decoration, ElevationType elevationType, Color32 color = default, MarkingLineType style = default, float dashLength = 0F, float dashSpace = 0F, bool asphaltSurface = false)
 	{
 		string baseName;
 
@@ -454,11 +495,11 @@ public static class NetworkMarkings
 			}
 			else if (file.EndsWith("_r.png"))
 			{
-				generateRoad(file, !(lane?.Tags.HasFlag(LaneTag.Asphalt) ?? false));
+				generateRoad(file, !(asphaltSurface || (lane?.Tags.HasFlag(LaneTag.Asphalt) ?? false)));
 			}
 			else if (file.EndsWith("_p.png"))
 			{
-				generateRoad(file, !(lane?.Tags.HasFlag(LaneTag.Sidewalk) ?? true));
+				generateRoad(file, asphaltSurface || !(lane?.Tags.HasFlag(LaneTag.Sidewalk) ?? true));
 			}
 			else if (file.EndsWith("_a.png"))
 			{
