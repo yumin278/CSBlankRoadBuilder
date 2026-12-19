@@ -8,7 +8,7 @@
   <RoadType>Flat</RoadType>
   <RegionType>Europe</RegionType>
   <SideTexture>Asphalt</SideTexture>
-  <BridgeSideTexture>Pavement</BridgeSideTexture>
+  <BridgeSideTexture>Asphalt</BridgeSideTexture>
   <AsphaltStyle>Asphalt</AsphaltStyle>
   <RoadWidth>0</RoadWidth>
   <BufferWidth>0</BufferWidth>
