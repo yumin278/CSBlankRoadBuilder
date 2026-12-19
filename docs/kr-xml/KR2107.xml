@@ -61,7 +61,18 @@
       <PropAngle>Right</PropAngle>
       <FillerPadding>Unset</FillerPadding>
       <Elevation xsi:nil="true" />
-      <CustomWidth>0.84</CustomWidth>
+      <CustomWidth>0.57</CustomWidth>
+      <SpeedLimit xsi:nil="true" />
+    </LaneInfo>
+    <LaneInfo>
+      <Type>Empty</Type>
+      <Direction>Both</Direction>
+      <Decorations>None</Decorations>
+      <ParkingAngle>Vertical</ParkingAngle>
+      <PropAngle>Right</PropAngle>
+      <FillerPadding>Unset</FillerPadding>
+      <Elevation xsi:nil="true" />
+      <CustomWidth>0.27</CustomWidth>
       <SpeedLimit xsi:nil="true" />
     </LaneInfo>
     <LaneInfo>
@@ -94,7 +105,18 @@
       <PropAngle>Right</PropAngle>
       <FillerPadding>Unset</FillerPadding>
       <Elevation xsi:nil="true" />
-      <CustomWidth>0.84</CustomWidth>
+      <CustomWidth>0.27</CustomWidth>
+      <SpeedLimit xsi:nil="true" />
+    </LaneInfo>
+    <LaneInfo>
+      <Type>Empty</Type>
+      <Direction>Both</Direction>
+      <Decorations>None</Decorations>
+      <ParkingAngle>Vertical</ParkingAngle>
+      <PropAngle>Right</PropAngle>
+      <FillerPadding>Unset</FillerPadding>
+      <Elevation xsi:nil="true" />
+      <CustomWidth>0.57</CustomWidth>
       <SpeedLimit xsi:nil="true" />
     </LaneInfo>
     <LaneInfo>
