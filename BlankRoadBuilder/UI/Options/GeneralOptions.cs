@@ -157,7 +157,7 @@ internal class GeneralOptions : OptionsPanelBase
 
 		static void setSettingValue(PropertyInfo property, object value) => property.SetValue(null, property.PropertyType.IsEnum ? Enum.ToObject(property.PropertyType, value) : Convert.ChangeType(value, property.PropertyType), null);
 
-		static Dictionary<int, string> getEnumValues(Type enumType) => Enum.GetValues(enumType).Cast<object>().ToDictionary(x => (int)x, x => x.ToString().FormatWords());
+		static Dictionary<int, string> getEnumValues(Type enumType) => Enum.GetValues(enumType).Cast<object>().ToDictionary(x => (int)x, x => Locale.Get($"Enum_{enumType.Name}_{x}", x.ToString().FormatWords()));
 	}
 
 
@@ -192,7 +192,9 @@ internal class GeneralOptions : OptionsPanelBase
                         new LanguageOption("en-US", "English"),
                         new LanguageOption("pt-BR", "Português (Brasil)"),
                         new LanguageOption("es", "Español"),
-                        new LanguageOption("it", "Italiano")
+                        new LanguageOption("it", "Italiano"),
+                        new LanguageOption("zh-CN", "简体中文 (zh-CN)"),
+                        new LanguageOption("zh-TW", "繁體中文 (zh-TW)")
                 };
 
                 var currentLocale = ModsCommon.BaseSettings<BlankRoadBuilderMod>.Locale.value ?? string.Empty;

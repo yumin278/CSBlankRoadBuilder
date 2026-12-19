@@ -134,7 +134,7 @@ public class EditorPanel : UIPanel
 			else
 			{
 				var panel = UIView.library.ShowModal<ExceptionPanel>("ThumbnailMakerMissing");
-				panel.SetMessage(Locale.Get("Editor_TMMissingTitle", "Thumbnail Maker Missing"), "The thumbnail maker application is missing from your computer.\r\n\r\nThis may be caused by missing files in the mod folder, or that your antivirus removed it.", true);
+				panel.SetMessage(Locale.Get("Editor_TMMissingTitle", "Thumbnail Maker Missing"), Locale.Get("Editor_TMMissingMsg", "The thumbnail maker application is missing from your computer.\r\n\r\nThis may be caused by missing files in the mod folder, or that your antivirus removed it."), true);
 			}
 		}
 		catch (Exception ex) { UnityEngine.Debug.LogException(ex); }

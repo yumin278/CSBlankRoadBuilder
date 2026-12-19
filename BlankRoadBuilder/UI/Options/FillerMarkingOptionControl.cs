@@ -17,7 +17,7 @@ internal class FillerMarkingOptionControl : CustomMarkingOptionControl<FillerDro
 		MarkingType = markingType;
 		Value = value;
 
-		Init($"{laneType} Lane", BlankRoadBuilder.Util.Locale.Get("Mark_FillerDesc", "Determines the design of the added filler in Thumbnail Maker"), value.Color, value.MarkingType, 0F, value.DashLength, value.DashSpace);
+		Init(BlankRoadBuilder.Util.Locale.Get($"Enum_LaneType_{laneType}", $"{laneType} Lane"), BlankRoadBuilder.Util.Locale.Get("Mark_FillerDesc", "Determines the design of the added filler in Thumbnail Maker"), value.Color, value.MarkingType, 0F, value.DashLength, value.DashSpace);
 
 		SetVisibilityOfControls();
 	}

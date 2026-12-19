@@ -59,7 +59,7 @@ public static class RoadBuilderUtil
 
 		SegmentUtil.ClearNodes();
 
-		yield return new StateInfo($"Preparing the road..", ElevationType.Basic);
+		yield return new StateInfo(Locale.Get("Gen_Preparing", "Preparing the road.."), ElevationType.Basic);
 
 		Exception? exception = null;
 		NetInfo? info = null;
@@ -94,7 +94,7 @@ public static class RoadBuilderUtil
 				break;
 			}
 
-			yield return new StateInfo($"Generating the {(elevation == ElevationType.Basic ? "Ground" : elevation.ToString())} level..", elevation);
+			yield return new StateInfo(string.Format(Locale.Get("Gen_GeneratingLevel", "Generating the {0} level.."), Locale.Get($"Enum_ElevationType_{elevation}", elevation == ElevationType.Basic ? "Ground" : elevation.ToString())), elevation);
 
 			var generatedInfo = GenerateRoadElevation(roadInfo, netElelvations[elevation], elevation, out exception);
 
@@ -107,7 +107,7 @@ public static class RoadBuilderUtil
 			yield break;
 		}
 
-		yield return new StateInfo($"Road generation completed, applying changes..");
+		yield return new StateInfo(Locale.Get("Gen_Applying", "Road generation completed, applying changes.."));
 
 		try
 		{
@@ -175,7 +175,7 @@ public static class RoadBuilderUtil
 
 			if (netInfo.m_lanes.Length > 250)
 			{
-				throw new Exception("This road has too many lanes and will not work in-game, then road generation can not continue.");
+				throw new Exception(Locale.Get("Gen_TooManyLanes", "This road has too many lanes and will not work in-game, then road generation can not continue."));
 			}
 
 			FillNetInfo(roadInfo, elevation, netInfo);
@@ -501,7 +501,7 @@ public static class RoadBuilderUtil
 		var stream = assembly.GetManifestResourceStream(resourceName);
 
 		if (stream == null)
-		{ throw new Exception("Could not load the expression: " + name); }
+		{ throw new Exception(string.Format(Locale.Get("Gen_ExpressionFailed", "Could not load the expression: {0}"), name)); }
 
 		using var ms = new MemoryStream();
 

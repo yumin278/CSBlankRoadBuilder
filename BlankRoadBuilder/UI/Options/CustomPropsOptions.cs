@@ -47,7 +47,7 @@ internal class CustomPropsOptions : OptionsPanelBase
 			icon.relativePosition = new Vector2(Margin, yPos + ((30 - 32) / 2));
 
 			var title = _panel.AddUIComponent<UILabel>();
-			title.text = grp.Key.ToString().FormatWords().ToUpper();
+			title.text = Locale.Get($"Enum_PropCategory_{grp.Key}", grp.Key.ToString().FormatWords()).ToUpper();
 			title.textScale = 1.4F;
 			title.font = UIFonts.SemiBold;
 			title.autoSize = true;

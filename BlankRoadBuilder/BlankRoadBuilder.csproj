@@ -135,6 +135,23 @@
     <None Include="Properties\Localize.pt.resx">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+        <None Remove="Properties\Localize.zh-CN.resx;Properties\Localize.zh-TW.resx" />
+        <None Include="Properties\Localize.zh-CN.resx">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Include="Properties\Localize.zh-TW.resx">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Include="..\ModsCommon\LocalizeShared\zh-CN\CommonLocalize.zh-CN.resx">
+            <Link>CommonLocalize.zh-CN.resx</Link>
+            <TargetPath>Localize\CommonLocalize.zh-CN.resx</TargetPath>
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Include="..\ModsCommon\LocalizeShared\zh-TW\CommonLocalize.zh-TW.resx">
+            <Link>CommonLocalize.zh-TW.resx</Link>
+            <TargetPath>Localize\CommonLocalize.zh-TW.resx</TargetPath>
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
 		<None Include="Properties\Localize.resx">
 			<Generator>LocalizeGenerator</Generator>
 			<LastGenOutput>Localize.cs</LastGenOutput>
