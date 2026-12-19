@@ -1,0 +1,1088 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Tab_CustomFillers" xml:space="preserve">
+    <value>自定义填充图案</value>
+  </data>
+  <data name="Tip_ResetProp" xml:space="preserve">
+    <value>将此道具的设定恢复为默认值</value>
+  </data>
+  <data name="Tab_CustomProps" xml:space="preserve">
+    <value>自定义道具</value>
+  </data>
+  <data name="Opt_HideRoadClutter_Name" xml:space="preserve">
+    <value>默认隐藏道路附属物</value>
+  </data>
+  <data name="Opt_StepTransition_Name" xml:space="preserve">
+    <value>高低差过渡坡度</value>
+  </data>
+  <data name="Opt_RoadSortMode_Name" xml:space="preserve">
+    <value>道路排序方式</value>
+  </data>
+  <data name="Btn_ResetLaneWidths" xml:space="preserve">
+    <value>重置所有车道宽度</value>
+  </data>
+  <data name="Opt_VanillaStreetLightPlacement_Desc" xml:space="preserve">
+    <value>以原版的固定间距生成路灯</value>
+  </data>
+  <data name="Opt_HideRoadDamage_Name" xml:space="preserve">
+    <value>默认隐藏路面破损</value>
+  </data>
+  <data name="Opt_FlipTrafficLights_Name" xml:space="preserve">
+    <value>将交通信号灯设于路口对侧</value>
+  </data>
+  <data name="Panel_Search" xml:space="preserve">
+    <value>搜索</value>
+  </data>
+  <data name="Editor_DesignRoad" xml:space="preserve">
+    <value>设计道路</value>
+  </data>
+  <data name="Opt_AddLaneDecals_Desc" xml:space="preserve">
+    <value>生成公交车、自行车等车道专用路面贴花。</value>
+  </data>
+  <data name="Cat_Props" xml:space="preserve">
+    <value>道具与树木</value>
+  </data>
+  <data name="Opt_RemoveCurbOnFlatRoads_Desc" xml:space="preserve">
+    <value>移除齐平道路沥青路面边缘的路缘石纹理</value>
+  </data>
+  <data name="Opt_GroundOnlyStops_Name" xml:space="preserve">
+    <value>禁用非地面层的公共运输站点</value>
+  </data>
+  <data name="Mark_TramSeparator" xml:space="preserve">
+    <value>同向电车轨道分隔线</value>
+  </data>
+  <data name="Opt_AddLaneDecals_Name" xml:space="preserve">
+    <value>添加车道贴花</value>
+  </data>
+  <data name="Opt_DamagedImtMarkings_Desc" xml:space="preserve">
+    <value>自动为 IMT 标线添加裂纹和缺损。</value>
+  </data>
+  <data name="Msg_PropsInGameOnly" xml:space="preserve">
+    <value>此区仅能在编辑器或游戏中使用</value>
+  </data>
+  <data name="Opt_GroundOnlyGrass_Name" xml:space="preserve">
+    <value>非地面层的草地车道改为硬质铺装</value>
+  </data>
+  <data name="Opt_StepTransition_Desc" xml:space="preserve">
+    <value>调整路口高低差过渡的坡度</value>
+  </data>
+  <data name="Tip_ResetMarking" xml:space="preserve">
+    <value>重置此标线设定</value>
+  </data>
+  <data name="Lbl_Tree" xml:space="preserve">
+    <value>树木</value>
+  </data>
+  <data name="Opt_MarkingsGenerated_Name" xml:space="preserve">
+    <value>自动生成标线</value>
+  </data>
+  <data name="Btn_ResetGeneral" xml:space="preserve">
+    <value>重置所有一般设定</value>
+  </data>
+  <data name="Lbl_NothingFound" xml:space="preserve">
+    <value>找不到符合项目</value>
+  </data>
+  <data name="Opt_AllowAllVehiclesOnBusLanes_Desc" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Mark_DashSpace" xml:space="preserve">
+    <value>图案间距</value>
+  </data>
+  <data name="Panel_RoadStatus" xml:space="preserve">
+    <value>道路生成状态</value>
+  </data>
+  <data name="Opt_OnlyShowArrowsOnTL_Desc" xml:space="preserve">
+    <value>在没有交通信号灯的路口隐藏车道箭头</value>
+  </data>
+  <data name="Opt_AddLaneArrows_Desc" xml:space="preserve">
+    <value>生成道路上的车道方向箭头</value>
+  </data>
+  <data name="Opt_AddLaneArrows_Name" xml:space="preserve">
+    <value>新增车道方向箭头</value>
+  </data>
+  <data name="Editor_GenerateRoad" xml:space="preserve">
+    <value>生成道路</value>
+  </data>
+  <data name="Panel_NoRoads" xml:space="preserve">
+    <value>目前没有道路配置。请开启 Thumbnail Maker 设计第一条道路。</value>
+  </data>
+  <data name="Mark_StrictSeparator" xml:space="preserve">
+    <value>同向不同类型车道分隔线</value>
+  </data>
+  <data name="Opt_DisableCarStopsWithBuses_Desc" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Opt_MinimumDistanceForPedLight_Desc" xml:space="preserve">
+    <value>行人过街距离须大于此值，才会生成人行信号灯。</value>
+  </data>
+  <data name="Mark_LineWidth" xml:space="preserve">
+    <value>标线宽度</value>
+  </data>
+  <data name="Card_UpToDate" xml:space="preserve">
+    <value>已是最新版本</value>
+  </data>
+  <data name="Editor_DesignRoadTip" xml:space="preserve">
+    <value>开启 Thumbnail Maker，以建立道路配置</value>
+  </data>
+  <data name="Tab_VanillaMarkings" xml:space="preserve">
+    <value>原版标线</value>
+  </data>
+  <data name="Opt_HideRoadClutter_Desc" xml:space="preserve">
+    <value>包括标志、停车收费表等道路附属物；仍可透过 AN 开关显示。</value>
+  </data>
+  <data name="Mark_BorderDesc" xml:space="preserve">
+    <value>用于两种不同类型的车道之间</value>
+  </data>
+  <data name="Opt_GroundOnlyPeds_Name" xml:space="preserve">
+    <value>禁用非地面层的行人车道</value>
+  </data>
+  <data name="Panel_BuildRoad" xml:space="preserve">
+    <value>生成道路</value>
+  </data>
+  <data name="Mark_Parking" xml:space="preserve">
+    <value>停车车道分隔线</value>
+  </data>
+  <data name="Tip_ClearProp" xml:space="preserve">
+    <value>清除此道具，使其不再随道路生成</value>
+  </data>
+  <data name="Editor_TMMissingMsg" xml:space="preserve">
+    <value>找不到 Thumbnail Maker 应用程式。可能是模组文件夹缺少文件，或防毒软件已将其移除。</value>
+  </data>
+  <data name="Mark_TramDividerDesc" xml:space="preserve">
+    <value>用于方向相反的两条电车道之间</value>
+  </data>
+  <data name="Mark_Divider" xml:space="preserve">
+    <value>对向车道分隔线</value>
+  </data>
+  <data name="Opt_DisableAutoFillInTheSavePanel_Name" xml:space="preserve">
+    <value>禁用保存面板自动填入资讯及缩图</value>
+  </data>
+  <data name="Opt_GroundOnlyPeds_Desc" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Editor_TMFolderTip" xml:space="preserve">
+    <value>开启 Thumbnail Maker 所在的文件夹</value>
+  </data>
+  <data name="Mark_Border" xml:space="preserve">
+    <value>车道边界线</value>
+  </data>
+  <data name="Opt_GroundOnlyParking_Desc" xml:space="preserve">
+    <value>注意：结果可能因道路配置而异。</value>
+  </data>
+  <data name="Opt_BridgeBarriers_Name" xml:space="preserve">
+    <value>桥梁护栏</value>
+  </data>
+  <data name="Mark_Separator" xml:space="preserve">
+    <value>同向车道分隔线</value>
+  </data>
+  <data name="Cat_Markings" xml:space="preserve">
+    <value>道路标线</value>
+  </data>
+  <data name="Mark_BikeSeparatorDesc" xml:space="preserve">
+    <value>用于同方向的两条自行车道之间</value>
+  </data>
+  <data name="Mark_CenterDesc" xml:space="preserve">
+    <value>用于机动车道与其左侧填充区之间</value>
+  </data>
+  <data name="Lbl_Prop" xml:space="preserve">
+    <value>道具</value>
+  </data>
+  <data name="Opt_MaximumStopDistance_Desc" xml:space="preserve">
+    <value>行人车道与可供停靠的机动车道之间，允许生成站点的最大距离。</value>
+  </data>
+  <data name="Opt_VanillaTreePlacement_Desc" xml:space="preserve">
+    <value>以原版的固定间距生成树木</value>
+  </data>
+  <data name="Opt_FlipTrafficLights_Desc" xml:space="preserve">
+    <value>将交通信号灯设于车道起点，而非终点</value>
+  </data>
+  <data name="Mark_DashWidth" xml:space="preserve">
+    <value>虚线长度／条带宽度</value>
+  </data>
+  <data name="Mark_BikeDividerDesc" xml:space="preserve">
+    <value>用于方向相反的两条自行车道之间</value>
+  </data>
+  <data name="Cat_Others" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="Mod_Description" xml:space="preserve">
+    <value>简化道路资产制作，无须在资产编辑器逐项手动设定。</value>
+  </data>
+  <data name="Panel_ClearFilters" xml:space="preserve">
+    <value>清除筛选条件</value>
+  </data>
+  <data name="Menu_SaveDisabledTooltip" xml:space="preserve">
+    <value>请先禁用 Road Builder，再载入游戏存档。已生成的道路不需要此模组即可使用。</value>
+  </data>
+  <data name="Opt_AlwaysAddGhostLanes_Name" xml:space="preserve">
+    <value>始终为行人车道及路缘石车道添加占位车道</value>
+  </data>
+  <data name="Mark_BikeDivider" xml:space="preserve">
+    <value>对向自行车道分隔线</value>
+  </data>
+  <data name="Opt_VanillaCrosswalkStyle_Name" xml:space="preserve">
+    <value>原版人行横道样式</value>
+  </data>
+  <data name="Mark_TramDivider" xml:space="preserve">
+    <value>对向电车轨道分隔线</value>
+  </data>
+  <data name="Opt_MarkingsStyle_Name" xml:space="preserve">
+    <value>全域标线样式</value>
+  </data>
+  <data name="Editor_GenerateRoadTip" xml:space="preserve">
+    <value>导入在 Thumbnail Maker 中建立的道路配置</value>
+  </data>
+  <data name="Opt_OnlyUseHighCurb_Name" xml:space="preserve">
+    <value>节点不使用低路缘石</value>
+  </data>
+  <data name="Opt_MaximumStopDistance_Name" xml:space="preserve">
+    <value>站点与机动车道的最大距离</value>
+  </data>
+  <data name="Tab_LaneSizes" xml:space="preserve">
+    <value>车道宽度</value>
+  </data>
+  <data name="Opt_OnlyShowArrowsOnTL_Name" xml:space="preserve">
+    <value>仅在有交通信号灯的路口显示车道箭头</value>
+  </data>
+  <data name="Opt_DisableAutoFillInTheSavePanel_Desc" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Mark_FillerDesc" xml:space="preserve">
+    <value>设置 Thumbnail Maker 中填充区的标线图案</value>
+  </data>
+  <data name="Tab_CustomLines" xml:space="preserve">
+    <value>自定义标线设定</value>
+  </data>
+  <data name="Lbl_DiagonalParking" xml:space="preserve">
+    <value>斜向停车</value>
+  </data>
+  <data name="Opt_VanillaCrosswalkStyle_Desc" xml:space="preserve">
+    <value>设置原版人行横道的生成样式。</value>
+  </data>
+  <data name="Opt_TramTracks_Name" xml:space="preserve">
+    <value>默认电车轨道</value>
+  </data>
+  <data name="Mark_SeparatorDesc" xml:space="preserve">
+    <value>用于同方向的两条机动车道之间</value>
+  </data>
+  <data name="Opt_BusBaySize_Desc" xml:space="preserve">
+    <value>公交港湾直线段占道路路段长度的百分比。</value>
+  </data>
+  <data name="Opt_RandomizeTreeDistance_Name" xml:space="preserve">
+    <value>随机调整树木间距</value>
+  </data>
+  <data name="Card_RoadMissing" xml:space="preserve">
+    <value>道路资产遗失</value>
+  </data>
+  <data name="Lbl_HorizontalParking" xml:space="preserve">
+    <value>平行停车</value>
+  </data>
+  <data name="Editor_RoadFolderTip" xml:space="preserve">
+    <value>开启道路配置的保存文件夹</value>
+  </data>
+  <data name="Opt_TramTracks_Desc" xml:space="preserve">
+    <value>更改默认电车轨道样式；其他样式仍可通过 AN 开关切换。</value>
+  </data>
+  <data name="Btn_ResetProps" xml:space="preserve">
+    <value>重置所有道具设定</value>
+  </data>
+  <data name="Mark_StrictSeparatorDesc" xml:space="preserve">
+    <value>用于同方向但类型不同的两条机动车道之间</value>
+  </data>
+  <data name="Opt_MarkingsStyle_Desc" xml:space="preserve">
+    <value>变更道路生成时采用的车道标线样式</value>
+  </data>
+  <data name="Card_BuiltWith" xml:space="preserve">
+    <value>生成版本 v</value>
+  </data>
+  <data name="Mark_DividerDesc" xml:space="preserve">
+    <value>用于方向相反的两条机动车道之间</value>
+  </data>
+  <data name="Lbl_NotSet" xml:space="preserve">
+    <value>未设定</value>
+  </data>
+  <data name="Opt_OnlyUseHighCurb_Desc" xml:space="preserve">
+    <value>路网节点只使用高路缘石。</value>
+  </data>
+  <data name="Opt_BusBaySize_Name" xml:space="preserve">
+    <value>公交港湾长度比例</value>
+  </data>
+  <data name="Opt_DisableCarStopsWithBuses_Name" xml:space="preserve">
+    <value>存在公交专用道时，禁止在普通车道设置公交站</value>
+  </data>
+  <data name="Panel_RoadType" xml:space="preserve">
+    <value>道路类型</value>
+  </data>
+  <data name="Opt_MinimumDistanceForPedLight_Name" xml:space="preserve">
+    <value>生成人行信号灯所需的最短过街距离</value>
+  </data>
+  <data name="Opt_GroundOnlyStops_Desc" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Editor_TMMissingTitle" xml:space="preserve">
+    <value>找不到 Thumbnail Maker</value>
+  </data>
+  <data name="Mark_TramSeparatorDesc" xml:space="preserve">
+    <value>用于同方向的两条电车道之间</value>
+  </data>
+  <data name="Opt_HideRoadDamage_Desc" xml:space="preserve">
+    <value>路面破损以随机分布的贴花呈现；仍可通过 AN 开关显示。</value>
+  </data>
+  <data name="Tab_IMTMarkings" xml:space="preserve">
+    <value>IMT 标线</value>
+  </data>
+  <data name="Opt_RemoveCurbOnFlatRoads_Name" xml:space="preserve">
+    <value>移除齐平道路的路缘石纹理</value>
+  </data>
+  <data name="Lbl_Pillar" xml:space="preserve">
+    <value>桥墩</value>
+  </data>
+  <data name="Mark_Center" xml:space="preserve">
+    <value>机动车道内侧边线</value>
+  </data>
+  <data name="Panel_RoadSize" xml:space="preserve">
+    <value>道路宽度</value>
+  </data>
+  <data name="Opt_GroundOnlyGrass_Desc" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Opt_RandomizeTreeDistance_Desc" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Opt_AllowTrolleysOnNextLane_Desc" xml:space="preserve">
+    <value>允许无轨电车行驶于紧邻其专用车道的一般车道。</value>
+  </data>
+  <data name="Mark_BikeSeparator" xml:space="preserve">
+    <value>同向自行车道分隔线</value>
+  </data>
+  <data name="Mark_ParkingDesc" xml:space="preserve">
+    <value>用于停车车道与机动车道之间</value>
+  </data>
+  <data name="Opt_VanillaStreetLightPlacement_Name" xml:space="preserve">
+    <value>使用原版路灯间距</value>
+  </data>
+  <data name="Opt_AllowTrolleysOnNextLane_Name" xml:space="preserve">
+    <value>允许无轨电车行驶于相邻车道</value>
+  </data>
+  <data name="Opt_GroundOnlyParking_Name" xml:space="preserve">
+    <value>移除非地面层的停车车道</value>
+  </data>
+  <data name="Opt_DamagedImtMarkings_Name" xml:space="preserve">
+    <value>IMT 标线磨损</value>
+  </data>
+  <data name="Cat_Design" xml:space="preserve">
+    <value>道路设计</value>
+  </data>
+  <data name="Opt_AllowAllVehiclesOnBusLanes_Name" xml:space="preserve">
+    <value>允许所有车辆使用公交专用道</value>
+  </data>
+  <data name="Opt_RoadSortMode_Desc" xml:space="preserve">
+    <value>变更道路配置的排序方式</value>
+  </data>
+  <data name="Gen_FailedTitle" xml:space="preserve">
+    <value>此道路生成失败</value>
+  </data>
+  <data name="Opt_AlwaysAddGhostLanes_Desc" xml:space="preserve">
+    <value>禁用后，未使用 IMT 标线时不再添加额外的占位车道。</value>
+  </data>
+  <data name="Opt_BridgeBarriers_Desc" xml:space="preserve">
+    <value>变更桥梁变体所生成的护栏样式</value>
+  </data>
+  <data name="Opt_MarkingsGenerated_Desc" xml:space="preserve">
+    <value>选择道路生成时采用的标线类型</value>
+  </data>
+  <data name="Opt_VanillaTreePlacement_Name" xml:space="preserve">
+    <value>使用原版树木间距</value>
+  </data>
+  <data name="Enum_CrosswalkStyle_Dashed" xml:space="preserve">
+    <value>虚线式</value>
+  </data>
+  <data name="Enum_RoadStatusFilter_NeverBuilt" xml:space="preserve">
+    <value>从未生成</value>
+  </data>
+  <data name="Enum_MarkingFillerType_Filled" xml:space="preserve">
+    <value>实心填充</value>
+  </data>
+  <data name="Enum_RoadStatusFilter_UpToDate" xml:space="preserve">
+    <value>已是最新版本</value>
+  </data>
+  <data name="Enum_RoadSortMode_DateCreated" xml:space="preserve">
+    <value>建立日期</value>
+  </data>
+  <data name="Enum_MarkingsSource_IMTWithMeshFillers" xml:space="preserve">
+    <value>IMT 标线＋实体网格填充</value>
+  </data>
+  <data name="Enum_RoadTypeFilter_NormalRoads" xml:space="preserve">
+    <value>一般道路</value>
+  </data>
+  <data name="Enum_BridgeBarrierStyle_None" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="Enum_TramTracks_Rev0" xml:space="preserve">
+    <value>Rev0</value>
+  </data>
+  <data name="Enum_MarkingsSource_MeshFillers" xml:space="preserve">
+    <value>仅实体网格填充</value>
+  </data>
+  <data name="Enum_StepSteepness_ModerateSlope" xml:space="preserve">
+    <value>中等坡度</value>
+  </data>
+  <data name="Enum_MarkingFillerType_Arrows" xml:space="preserve">
+    <value>箭形填充</value>
+  </data>
+  <data name="Enum_RoadTypeFilter_HighwayRoads" xml:space="preserve">
+    <value>高速公路</value>
+  </data>
+  <data name="Enum_RoadSizeFilter_Tiny" xml:space="preserve">
+    <value>极窄（≤16 m）</value>
+  </data>
+  <data name="Enum_RoadSizeFilter_VeryLarge" xml:space="preserve">
+    <value>极宽（&gt;48 m）</value>
+  </data>
+  <data name="Enum_MarkingFillerType_Striped" xml:space="preserve">
+    <value>条纹填充</value>
+  </data>
+  <data name="Enum_MarkingStyle_UK" xml:space="preserve">
+    <value>英国</value>
+  </data>
+  <data name="Enum_RoadSortMode_RoadTypeAndSize" xml:space="preserve">
+    <value>道路类型与宽度</value>
+  </data>
+  <data name="Enum_CrosswalkStyle_DoubleSolid" xml:space="preserve">
+    <value>双实线式</value>
+  </data>
+  <data name="Enum_CrosswalkStyle_Ladder" xml:space="preserve">
+    <value>阶梯式（斑马线加双边线）</value>
+  </data>
+  <data name="Enum_StepSteepness_GentleSlope" xml:space="preserve">
+    <value>缓坡</value>
+  </data>
+  <data name="Enum_RoadStatusFilter_AnyStatus" xml:space="preserve">
+    <value>所有状态</value>
+  </data>
+  <data name="Enum_RoadSizeFilter_Large" xml:space="preserve">
+    <value>宽（&gt;32 至 48 m）</value>
+  </data>
+  <data name="Enum_MarkingLineType_DashedSolid" xml:space="preserve">
+    <value>虚线＋实线</value>
+  </data>
+  <data name="Enum_MarkingLineType_None" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="Enum_MarkingsSource_IMTWithHiddenVanillaMarkings" xml:space="preserve">
+    <value>IMT 标线与隐藏的原版标线</value>
+  </data>
+  <data name="Enum_MarkingStyle_Canada" xml:space="preserve">
+    <value>加拿大</value>
+  </data>
+  <data name="Enum_BridgeBarrierStyle_ConcreteBarrier" xml:space="preserve">
+    <value>混凝土护栏</value>
+  </data>
+  <data name="Enum_MarkingLineType_SolidDouble" xml:space="preserve">
+    <value>双实线</value>
+  </data>
+  <data name="Enum_MarkingLineType_SolidDashed" xml:space="preserve">
+    <value>实线＋虚线</value>
+  </data>
+  <data name="Enum_CrosswalkStyle_Zebra" xml:space="preserve">
+    <value>斑马线</value>
+  </data>
+  <data name="Enum_RoadTypeFilter_AnyRoadType" xml:space="preserve">
+    <value>所有道路类型</value>
+  </data>
+  <data name="Enum_RoadStatusFilter_Missing" xml:space="preserve">
+    <value>资产遗失</value>
+  </data>
+  <data name="Enum_MarkingStyle_Custom" xml:space="preserve">
+    <value>自定义</value>
+  </data>
+  <data name="Enum_CrosswalkStyle_None" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="Enum_MarkingFillerType_Dashed" xml:space="preserve">
+    <value>虚线填充</value>
+  </data>
+  <data name="Enum_RoadSizeFilter_Small" xml:space="preserve">
+    <value>窄（&gt;16 至 24 m）</value>
+  </data>
+  <data name="Enum_BridgeBarrierStyle_SoundWall" xml:space="preserve">
+    <value>隔音墙</value>
+  </data>
+  <data name="Enum_MarkingLineType_Dashed" xml:space="preserve">
+    <value>虚线</value>
+  </data>
+  <data name="Enum_RoadStatusFilter_BuiltBeforeLastMajorUpdate" xml:space="preserve">
+    <value>上次重大更新前生成</value>
+  </data>
+  <data name="Enum_MarkingLineType_Solid" xml:space="preserve">
+    <value>实线</value>
+  </data>
+  <data name="Enum_RoadStatusFilter_NeedsUpdating" xml:space="preserve">
+    <value>需要更新</value>
+  </data>
+  <data name="Enum_MarkingFillerType_FilledWithArrows" xml:space="preserve">
+    <value>实心填充加箭头</value>
+  </data>
+  <data name="Enum_MarkingsSource_MeshFillersAndHiddenVanillaMarkings" xml:space="preserve">
+    <value>实体网格填充＋隐藏的原版标线</value>
+  </data>
+  <data name="Enum_MarkingLineType_DashedDouble" xml:space="preserve">
+    <value>双虚线</value>
+  </data>
+  <data name="Enum_TramTracks_Vanilla" xml:space="preserve">
+    <value>原版</value>
+  </data>
+  <data name="Enum_MarkingStyle_Vanilla" xml:space="preserve">
+    <value>原版</value>
+  </data>
+  <data name="Enum_StepSteepness_SteepSlope" xml:space="preserve">
+    <value>陡坡</value>
+  </data>
+  <data name="Enum_MarkingStyle_Netherlands" xml:space="preserve">
+    <value>荷兰</value>
+  </data>
+  <data name="Enum_RoadTypeFilter_FlatRoads" xml:space="preserve">
+    <value>齐平道路</value>
+  </data>
+  <data name="Enum_RoadSortMode_RoadName" xml:space="preserve">
+    <value>道路名称</value>
+  </data>
+  <data name="Enum_MarkingsSource_IMTMarkings" xml:space="preserve">
+    <value>仅 IMT 标线</value>
+  </data>
+  <data name="Enum_TramTracks_Clus" xml:space="preserve">
+    <value>Clus</value>
+  </data>
+  <data name="Enum_MarkingsSource_HiddenVanillaMarkings" xml:space="preserve">
+    <value>隐藏的原版标线</value>
+  </data>
+  <data name="Enum_MarkingLineType_ZigZag" xml:space="preserve">
+    <value>锯齿线</value>
+  </data>
+  <data name="Enum_MarkingsSource_VanillaMarkings" xml:space="preserve">
+    <value>仅原版标线</value>
+  </data>
+  <data name="Enum_MarkingsSource_NoMarkings" xml:space="preserve">
+    <value>无标线</value>
+  </data>
+  <data name="Enum_RoadSizeFilter_Medium" xml:space="preserve">
+    <value>中等（&gt;24 至 32 m）</value>
+  </data>
+  <data name="Enum_MarkingStyle_USA" xml:space="preserve">
+    <value>美国</value>
+  </data>
+  <data name="Enum_RoadSizeFilter_AnyRoadSize" xml:space="preserve">
+    <value>所有道路宽度</value>
+  </data>
+  <data name="Opt_Language_Desc" xml:space="preserve">
+    <value>选择 Road Builder 的介面语言，或跟随游戏语言。 更改后请重新打开界面；必要时重启游戏。</value>
+  </data>
+  <data name="Opt_Language_Name" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Opt_Language_GameDefault" xml:space="preserve">
+    <value>跟随游戏语言（自动）</value>
+  </data>
+  <data name="Opt_Language_Category" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Tab_General" xml:space="preserve">
+    <value>一般设定</value>
+  </data>
+  <data name="Enum_LaneType_Empty" xml:space="preserve">
+    <value>留空</value>
+  </data>
+  <data name="Enum_LaneType_Filler" xml:space="preserve">
+    <value>填充区</value>
+  </data>
+  <data name="Enum_LaneType_Curb" xml:space="preserve">
+    <value>路缘石车道</value>
+  </data>
+  <data name="Enum_LaneType_Pedestrian" xml:space="preserve">
+    <value>行人车道</value>
+  </data>
+  <data name="Enum_LaneType_Bike" xml:space="preserve">
+    <value>自行车道</value>
+  </data>
+  <data name="Enum_LaneType_Car" xml:space="preserve">
+    <value>普通车道</value>
+  </data>
+  <data name="Enum_LaneType_Tram" xml:space="preserve">
+    <value>电车道</value>
+  </data>
+  <data name="Enum_LaneType_Bus" xml:space="preserve">
+    <value>公交专用道</value>
+  </data>
+  <data name="Enum_LaneType_Trolley" xml:space="preserve">
+    <value>无轨电车道</value>
+  </data>
+  <data name="Enum_LaneType_Emergency" xml:space="preserve">
+    <value>应急车辆车道</value>
+  </data>
+  <data name="Enum_LaneType_Train" xml:space="preserve">
+    <value>铁路轨道</value>
+  </data>
+  <data name="Enum_LaneType_Parking" xml:space="preserve">
+    <value>停车车道</value>
+  </data>
+  <data name="Enum_PropCategory_None" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="Enum_PropCategory_TrafficLights" xml:space="preserve">
+    <value>交通信号灯</value>
+  </data>
+  <data name="Enum_PropCategory_Lights" xml:space="preserve">
+    <value>照明设备</value>
+  </data>
+  <data name="Enum_PropCategory_Arrows" xml:space="preserve">
+    <value>车道方向箭头</value>
+  </data>
+  <data name="Enum_PropCategory_LaneDecals" xml:space="preserve">
+    <value>车道贴花</value>
+  </data>
+  <data name="Enum_PropCategory_Stops" xml:space="preserve">
+    <value>公共交通站点</value>
+  </data>
+  <data name="Enum_PropCategory_TramPoles" xml:space="preserve">
+    <value>电车接触网支柱</value>
+  </data>
+  <data name="Enum_PropCategory_LevelCrossingBarriers" xml:space="preserve">
+    <value>平交道口栏杆</value>
+  </data>
+  <data name="Enum_PropCategory_RoadSigns" xml:space="preserve">
+    <value>道路标志</value>
+  </data>
+  <data name="Enum_PropCategory_SpeedSigns" xml:space="preserve">
+    <value>限速标志</value>
+  </data>
+  <data name="Enum_PropCategory_Decorations" xml:space="preserve">
+    <value>道具</value>
+  </data>
+  <data name="Enum_PropCategory_BridgePillars" xml:space="preserve">
+    <value>桥墩</value>
+  </data>
+  <data name="Enum_Prop_None" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="Enum_Prop_TrafficLight01" xml:space="preserve">
+    <value>交通信号灯 01</value>
+  </data>
+  <data name="Enum_Prop_TrafficLight01Mirror" xml:space="preserve">
+    <value>交通信号灯 01（镜像）</value>
+  </data>
+  <data name="Enum_Prop_TrafficLight02" xml:space="preserve">
+    <value>交通信号灯 02</value>
+  </data>
+  <data name="Enum_Prop_TrafficLight02Mirror" xml:space="preserve">
+    <value>交通信号灯 02（镜像）</value>
+  </data>
+  <data name="Enum_Prop_TrafficLightPedestrian" xml:space="preserve">
+    <value>人行信号灯</value>
+  </data>
+  <data name="Enum_Prop_BicycleSign" xml:space="preserve">
+    <value>自行车标志</value>
+  </data>
+  <data name="Enum_Prop_RailwayCrossingAheadSign" xml:space="preserve">
+    <value>前方铁路道口标志</value>
+  </data>
+  <data name="Enum_Prop_TrafficLightAheadSign" xml:space="preserve">
+    <value>前方信号灯标志</value>
+  </data>
+  <data name="Enum_Prop_StopSign" xml:space="preserve">
+    <value>停车让行标志</value>
+  </data>
+  <data name="Enum_Prop_RailwayCrossingVeryLong" xml:space="preserve">
+    <value>平交道口栏杆（特长）</value>
+  </data>
+  <data name="Enum_Prop_RailwayCrossingLong" xml:space="preserve">
+    <value>平交道口栏杆（长）</value>
+  </data>
+  <data name="Enum_Prop_RailwayCrossingMedium" xml:space="preserve">
+    <value>平交道口栏杆（中）</value>
+  </data>
+  <data name="Enum_Prop_RailwayCrossingShort" xml:space="preserve">
+    <value>平交道口栏杆（短）</value>
+  </data>
+  <data name="Enum_Prop_BicycleLaneDecal" xml:space="preserve">
+    <value>自行车道贴花</value>
+  </data>
+  <data name="Enum_Prop_BicycleLaneDecalSmall" xml:space="preserve">
+    <value>自行车道贴花（小）</value>
+  </data>
+  <data name="Enum_Prop_BusLaneDecal" xml:space="preserve">
+    <value>公交专用道贴花</value>
+  </data>
+  <data name="Enum_Prop_TrolleyLaneDecal" xml:space="preserve">
+    <value>无轨电车道贴花</value>
+  </data>
+  <data name="Enum_Prop_TramLaneDecal" xml:space="preserve">
+    <value>电车道贴花</value>
+  </data>
+  <data name="Enum_Prop_ArrowForward" xml:space="preserve">
+    <value>直行箭头</value>
+  </data>
+  <data name="Enum_Prop_ArrowLeft" xml:space="preserve">
+    <value>左转箭头</value>
+  </data>
+  <data name="Enum_Prop_ArrowRight" xml:space="preserve">
+    <value>右转箭头</value>
+  </data>
+  <data name="Enum_Prop_ArrowLeftRight" xml:space="preserve">
+    <value>左右转箭头</value>
+  </data>
+  <data name="Enum_Prop_ArrowForwardLeft" xml:space="preserve">
+    <value>直行与左转箭头</value>
+  </data>
+  <data name="Enum_Prop_ArrowForwardRight" xml:space="preserve">
+    <value>直行与右转箭头</value>
+  </data>
+  <data name="Enum_Prop_ArrowForwardLeftRight" xml:space="preserve">
+    <value>直行与左右转箭头</value>
+  </data>
+  <data name="Enum_Prop_BicycleParking" xml:space="preserve">
+    <value>自行车停车架</value>
+  </data>
+  <data name="Enum_Prop_TrashBin" xml:space="preserve">
+    <value>垃圾桶</value>
+  </data>
+  <data name="Enum_Prop_StreetAd" xml:space="preserve">
+    <value>街道广告牌</value>
+  </data>
+  <data name="Enum_Prop_FireHydrant" xml:space="preserve">
+    <value>消防栓</value>
+  </data>
+  <data name="Enum_Prop_SingleStreetLight" xml:space="preserve">
+    <value>单臂路灯</value>
+  </data>
+  <data name="Enum_Prop_DoubleStreetLight" xml:space="preserve">
+    <value>双臂路灯</value>
+  </data>
+  <data name="Enum_Prop_Bench" xml:space="preserve">
+    <value>长椅</value>
+  </data>
+  <data name="Enum_Prop_FlowerPot" xml:space="preserve">
+    <value>花盆</value>
+  </data>
+  <data name="Enum_Prop_Bollard" xml:space="preserve">
+    <value>阻车柱</value>
+  </data>
+  <data name="Enum_Prop_Hedge" xml:space="preserve">
+    <value>绿篱</value>
+  </data>
+  <data name="Enum_Prop_Grass" xml:space="preserve">
+    <value>草地</value>
+  </data>
+  <data name="Enum_Prop_Tree" xml:space="preserve">
+    <value>树木</value>
+  </data>
+  <data name="Enum_Prop_TreePlanter" xml:space="preserve">
+    <value>树池</value>
+  </data>
+  <data name="Enum_Prop_TramPole" xml:space="preserve">
+    <value>电车接触网支柱</value>
+  </data>
+  <data name="Enum_Prop_TramSidePole" xml:space="preserve">
+    <value>电车侧置接触网支柱</value>
+  </data>
+  <data name="Enum_Prop_TramCenterPole" xml:space="preserve">
+    <value>电车中央接触网支柱</value>
+  </data>
+  <data name="Enum_Prop_ParkingMeter" xml:space="preserve">
+    <value>停车计时收费器</value>
+  </data>
+  <data name="Enum_Prop_BusStopLarge" xml:space="preserve">
+    <value>公交站（大型）</value>
+  </data>
+  <data name="Enum_Prop_BusStopSmall" xml:space="preserve">
+    <value>公交站（小型）</value>
+  </data>
+  <data name="Enum_Prop_TramStopLarge" xml:space="preserve">
+    <value>电车站（大型）</value>
+  </data>
+  <data name="Enum_Prop_TramStopSmall" xml:space="preserve">
+    <value>电车站（小型）</value>
+  </data>
+  <data name="Enum_Prop_TrolleyStopLarge" xml:space="preserve">
+    <value>无轨电车站（大型）</value>
+  </data>
+  <data name="Enum_Prop_TrolleyStopSmall" xml:space="preserve">
+    <value>无轨电车站（小型）</value>
+  </data>
+  <data name="Enum_Prop_PillarSmall" xml:space="preserve">
+    <value>高架用桥墩（小型）</value>
+  </data>
+  <data name="Enum_Prop_Pillar16m" xml:space="preserve">
+    <value>高架用桥墩（16 m）</value>
+  </data>
+  <data name="Enum_Prop_Pillar24m" xml:space="preserve">
+    <value>高架用桥墩（24 m）</value>
+  </data>
+  <data name="Enum_Prop_Pillar30m" xml:space="preserve">
+    <value>高架用桥墩（30 m）</value>
+  </data>
+  <data name="Enum_Prop_Pillar38m" xml:space="preserve">
+    <value>高架用桥墩（38 m）</value>
+  </data>
+  <data name="Enum_Prop_YieldSign" xml:space="preserve">
+    <value>减速让行标志</value>
+  </data>
+  <data name="Enum_Prop_HighwaySign" xml:space="preserve">
+    <value>高速公路起点标志</value>
+  </data>
+  <data name="Enum_Prop_HighwayEndSign" xml:space="preserve">
+    <value>高速公路终点标志</value>
+  </data>
+  <data name="Enum_Prop_LampPost" xml:space="preserve">
+    <value>灯柱</value>
+  </data>
+  <data name="Enum_Prop_Flowers" xml:space="preserve">
+    <value>花卉</value>
+  </data>
+  <data name="Enum_Prop_DoNotEnterSign" xml:space="preserve">
+    <value>禁止驶入标志</value>
+  </data>
+  <data name="Enum_Prop_EndOfOneWaySign" xml:space="preserve">
+    <value>单行道终点标志</value>
+  </data>
+  <data name="Enum_Prop_PrioritySign" xml:space="preserve">
+    <value>优先通行标志</value>
+  </data>
+  <data name="Enum_Prop_TunnelLight" xml:space="preserve">
+    <value>隧道照明</value>
+  </data>
+  <data name="Enum_Prop_TunnelExitProp" xml:space="preserve">
+    <value>隧道出口道具</value>
+  </data>
+  <data name="Enum_Prop_TunnelVent" xml:space="preserve">
+    <value>隧道通风口</value>
+  </data>
+  <data name="Enum_Prop_PedestrianCrossingSign" xml:space="preserve">
+    <value>人行横道标志</value>
+  </data>
+  <data name="Enum_Prop_SpeedSign10" xml:space="preserve">
+    <value>限速 10 标志</value>
+  </data>
+  <data name="Enum_Prop_SpeedSign20" xml:space="preserve">
+    <value>限速 20 标志</value>
+  </data>
+  <data name="Enum_Prop_SpeedSign30" xml:space="preserve">
+    <value>限速 30 标志</value>
+  </data>
+  <data name="Enum_Prop_SpeedSign40" xml:space="preserve">
+    <value>限速 40 标志</value>
+  </data>
+  <data name="Enum_Prop_SpeedSign50" xml:space="preserve">
+    <value>限速 50 标志</value>
+  </data>
+  <data name="Enum_Prop_SpeedSign60" xml:space="preserve">
+    <value>限速 60 标志</value>
+  </data>
+  <data name="Enum_Prop_SpeedSign70" xml:space="preserve">
+    <value>限速 70 标志</value>
+  </data>
+  <data name="Enum_Prop_SpeedSign80" xml:space="preserve">
+    <value>限速 80 标志</value>
+  </data>
+  <data name="Enum_Prop_SpeedSign90" xml:space="preserve">
+    <value>限速 90 标志</value>
+  </data>
+  <data name="Enum_Prop_SpeedSign100" xml:space="preserve">
+    <value>限速 100 标志</value>
+  </data>
+  <data name="Enum_Prop_SpeedSign110" xml:space="preserve">
+    <value>限速 110 标志</value>
+  </data>
+  <data name="Enum_Prop_SpeedSign120" xml:space="preserve">
+    <value>限速 120 标志</value>
+  </data>
+  <data name="Enum_Prop_SpeedSign130" xml:space="preserve">
+    <value>限速 130 标志</value>
+  </data>
+  <data name="Enum_Prop_SpeedSign140" xml:space="preserve">
+    <value>限速 140 标志</value>
+  </data>
+  <data name="Enum_PropSegmentSnapping_NoSnapping" xml:space="preserve">
+    <value>不吸附</value>
+  </data>
+  <data name="Enum_PropSegmentSnapping_SnapToFront" xml:space="preserve">
+    <value>吸附至车道前端</value>
+  </data>
+  <data name="Enum_PropSegmentSnapping_SnapToBack" xml:space="preserve">
+    <value>吸附至车道后端</value>
+  </data>
+  <data name="Enum_PropSegmentSnapping_SnapHalfwayToFront" xml:space="preserve">
+    <value>偏向车道前端</value>
+  </data>
+  <data name="Enum_PropSegmentSnapping_SnapHalfwayToBack" xml:space="preserve">
+    <value>偏向车道后端</value>
+  </data>
+  <data name="PropOption_Angle" xml:space="preserve">
+    <value>旋转角度</value>
+  </data>
+  <data name="PropOption_BaseAngle" xml:space="preserve">
+    <value>基准角度</value>
+  </data>
+  <data name="PropOption_RelativePosition" xml:space="preserve">
+    <value>相对位置</value>
+  </data>
+  <data name="PropOption_PillarOffset" xml:space="preserve">
+    <value>桥墩垂直偏移</value>
+  </data>
+  <data name="PropOption_UseTrees" xml:space="preserve">
+    <value>使用树木</value>
+  </data>
+  <data name="PropOption_RepeatDistance" xml:space="preserve">
+    <value>重复间距</value>
+  </data>
+  <data name="PropOption_SegmentSnapping" xml:space="preserve">
+    <value>路段吸附位置</value>
+  </data>
+  <data name="PropOption_Probability" xml:space="preserve">
+    <value>生成概率</value>
+  </data>
+  <data name="PropOption_Onlygenerateonground" xml:space="preserve">
+    <value>仅在地面生成</value>
+  </data>
+  <data name="PropOption_Onlyshowatintersections" xml:space="preserve">
+    <value>仅在路口显示</value>
+  </data>
+  <data name="PropOption_Hideonsharedlanes" xml:space="preserve">
+    <value>在共用车道上隐藏</value>
+  </data>
+  <data name="PropOption_Showontwo-waylanes" xml:space="preserve">
+    <value>在双向车道上显示</value>
+  </data>
+  <data name="Enum_ElevationType_Basic" xml:space="preserve">
+    <value>地面</value>
+  </data>
+  <data name="Enum_ElevationType_Elevated" xml:space="preserve">
+    <value>高架</value>
+  </data>
+  <data name="Enum_ElevationType_Bridge" xml:space="preserve">
+    <value>桥梁</value>
+  </data>
+  <data name="Enum_ElevationType_Slope" xml:space="preserve">
+    <value>隧道引道</value>
+  </data>
+  <data name="Enum_ElevationType_Tunnel" xml:space="preserve">
+    <value>隧道</value>
+  </data>
+  <data name="Gen_Preparing" xml:space="preserve">
+    <value>正在准备道路…</value>
+  </data>
+  <data name="Gen_GeneratingLevel" xml:space="preserve">
+    <value>正在生成{0}变体…</value>
+  </data>
+  <data name="Gen_Applying" xml:space="preserve">
+    <value>道路已生成，正在应用更改…</value>
+  </data>
+  <data name="Gen_TooManyLanes" xml:space="preserve">
+    <value>道路的车道数量过多，无法在游戏中使用，已停止生成。</value>
+  </data>
+  <data name="Gen_ExpressionFailed" xml:space="preserve">
+    <value>无法加载表达式：{0}</value>
+  </data>
+  <data name="Mark_DashLength" xml:space="preserve">
+    <value>虚线长度</value>
+  </data>
+  <data name="Mark_DashGap" xml:space="preserve">
+    <value>虚线间距</value>
+  </data>
+  <data name="Mark_FillerStripeWidth" xml:space="preserve">
+    <value>条带宽度</value>
+  </data>
+  <data name="Mark_FillerStripeStep" xml:space="preserve">
+    <value>条带间距</value>
+  </data>
+  <data name="Opt_BridgeDeckOverhang_Name" xml:space="preserve">
+    <value>桥面外伸宽度</value>
+  </data>
+  <data name="Opt_BridgeDeckOverhang_Desc" xml:space="preserve">
+    <value>高架道路和桥梁的桥面在道路两侧外缘之外各延伸的距离。</value>
+  </data>
+  <data name="Opt_ElevatedDeckDepth_Name" xml:space="preserve">
+    <value>高架桥面厚度</value>
+  </data>
+  <data name="Opt_ElevatedDeckDepth_Desc" xml:space="preserve">
+    <value>高架桥面在路面以下的深度。桥面较薄时，桥墩会抬高以接合桥面。</value>
+  </data>
+  <data name="Opt_BridgeDeckDepth_Name" xml:space="preserve">
+    <value>桥梁桥面厚度</value>
+  </data>
+  <data name="Opt_BridgeDeckDepth_Desc" xml:space="preserve">
+    <value>桥梁桥面在路面以下的深度。桥面较薄时，桥墩会抬高以接合桥面。</value>
+  </data>
+  <data name="Enum_Prop_BridgePillarSmall" xml:space="preserve">
+    <value>桥梁用桥墩（小型）</value>
+  </data>
+  <data name="Enum_Prop_BridgePillar16m" xml:space="preserve">
+    <value>桥梁用桥墩（16 m）</value>
+  </data>
+  <data name="Enum_Prop_BridgePillar24m" xml:space="preserve">
+    <value>桥梁用桥墩（24 m）</value>
+  </data>
+  <data name="Enum_Prop_BridgePillar30m" xml:space="preserve">
+    <value>桥梁用桥墩（30 m）</value>
+  </data>
+  <data name="Enum_Prop_BridgePillar38m" xml:space="preserve">
+    <value>桥梁用桥墩（38 m）</value>
+  </data>
+</root>

@@ -25,7 +25,7 @@ internal class LaneSizeOptions : OptionsPanelBase
 		foreach (LaneType laneType in Enum.GetValues(typeof(LaneType)))
 		{
 			y = yPos;
-			var slider = AddSlider(laneType.ToString(), 0.1F, 10F, 0.1F, ModOptions.LaneSizes[laneType], "m", 350, i % 2 == 0 ? LeftMargin : (350 + (LeftMargin * 2)));
+			var slider = AddSlider(BlankRoadBuilder.Util.Locale.Get($"Enum_LaneType_{laneType}", laneType.ToString()), 0.1F, 10F, 0.1F, ModOptions.LaneSizes[laneType], "m", 350, i % 2 == 0 ? LeftMargin : (350 + (LeftMargin * 2)));
 
 			if (i++ % 2 == 0)
 				yPos = y;

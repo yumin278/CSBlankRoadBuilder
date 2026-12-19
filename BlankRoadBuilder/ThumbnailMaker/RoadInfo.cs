@@ -29,6 +29,8 @@ public class RoadInfo
 	public bool VanillaWidth { get; set; }
 	public bool HighwayRules { get; set; }
 	public bool CanCrossLanes { get; set; }
+	public string? ItemClassName { get; set; }
+	public bool? TrafficLights { get; set; }
 	public List<string> Tags { get; set; }
 	public List<LaneInfo> Lanes { get; set; }
 	public RoadElevation[] DisabledElevations { get; set; }

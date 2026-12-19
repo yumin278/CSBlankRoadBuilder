@@ -265,7 +265,7 @@ public class RoadBuilderPanel : UIPanel
 		if (listData.Count == 0)
 		{
 			var infoLabel = AddUIComponent<UILabel>();
-			infoLabel.text = "Seems like you haven't got any roads yet.\r\n\r\nDon't worry, just open Thumbnail Maker to get started with your first road.";
+			infoLabel.text = Locale.Get("Panel_NoRoads", "Seems like you haven't got any roads yet.\r\n\r\nDon't worry, just open Thumbnail Maker to get started with your first road.");
 			infoLabel.textScale = 1.4F;
 			infoLabel.textAlignment = UIHorizontalAlignment.Center;
 			infoLabel.verticalAlignment = UIVerticalAlignment.Middle;

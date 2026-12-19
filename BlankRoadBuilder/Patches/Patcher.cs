@@ -18,9 +18,14 @@ public static class Patcher
 
 	public static bool PatchAll()
 	{
+		Debug.Log($"[RB patch] PatchAll called, Patched={Patched}");
+
 		if (!Patched)
 		{
-			if (HarmonyHelper.IsHarmonyInstalled)
+			var harmonyInstalled = HarmonyHelper.IsHarmonyInstalled;
+			Debug.Log($"[RB patch] IsHarmonyInstalled={harmonyInstalled}");
+
+			if (harmonyInstalled)
 			{
 				try
 				{
@@ -31,10 +36,21 @@ public static class Patcher
 						, postfix: new HarmonyMethod(typeof(Segment.UpdateEndSegments).GetMethod(nameof(Segment.UpdateEndSegments.Postfix), System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static)));
 
 					Patched = true;
+
+					foreach (var method in harmony.GetPatchedMethods())
+					{
+						Debug.Log($"[RB patch] patched {method.DeclaringType?.FullName}.{method}");
+					}
 				}
-				catch { }
+				catch (Exception ex)
+				{
+					Debug.Log($"[RB patch] PatchAll failed: {ex}");
+					Debug.LogException(ex);
+				}
 			}
 		}
+
+		Debug.Log($"[RB patch] result={Patched}");
 
 		return Patched;
 	}

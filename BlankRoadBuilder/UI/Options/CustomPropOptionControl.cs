@@ -39,7 +39,7 @@ internal class CustomPropOptionControl : UISprite
 		spriteName = "normal";
 
 		titleLabel = AddUIComponent<UILabel>();
-		titleLabel.text = prop.ToString().FormatWords();
+		titleLabel.text = Locale.Get($"Enum_Prop_{prop}", prop.ToString().FormatWords());
 		titleLabel.textScale = 1;
 		titleLabel.textColor = new Color32(92, 182, 239, 255);
 		titleLabel.autoSize = true;
@@ -200,9 +200,11 @@ internal class CustomPropOptionControl : UISprite
 			return;
 		}
 
+		var optionLabel = Locale.Get($"PropOption_{info.Name.Replace(" ", string.Empty)}", info.Name);
+
 		if (property.PropertyType == typeof(string))
 		{
-			var textfield = AddTextField(info.Name);
+			var textfield = AddTextField(optionLabel);
 
 			textfield.OnValueChanged += (v) => setSettingValue(property, v);
 
@@ -215,7 +217,7 @@ internal class CustomPropOptionControl : UISprite
 		{
 			var enumVales = getEnumValues(property.PropertyType);
 
-			var dropDown = AddDropdown(info.Name, enumVales.Values.ToArray());
+			var dropDown = AddDropdown(optionLabel, enumVales.Values.ToArray());
 
 			dropDown.eventSelectedIndexChanged += (s, v) => setSettingValue(property, enumVales.Keys.ToList()[v]);
 
@@ -226,7 +228,7 @@ internal class CustomPropOptionControl : UISprite
 
 		if (property.PropertyType == typeof(bool))
 		{
-			var checkbox = AddCheckbox(info.Name);
+			var checkbox = AddCheckbox(optionLabel);
 
 			checkbox.eventCheckChanged += (s, v) => setSettingValue(property, v);
 
@@ -237,7 +239,7 @@ internal class CustomPropOptionControl : UISprite
 
 		if (property.PropertyType == typeof(int))
 		{
-			var slider = AddIntField(info.Name, info.MinValue, info.MaxValue, info.MeasurementUnit);
+			var slider = AddIntField(optionLabel, info.MinValue, info.MaxValue, info.MeasurementUnit);
 
 			slider.OnValueChanged += (v) => setSettingValue(property, v);
 
@@ -248,7 +250,7 @@ internal class CustomPropOptionControl : UISprite
 
 		if (property.PropertyType == typeof(float))
 		{
-			var slider = AddFloatField(info.Name, info.MinValue, info.MaxValue, info.MeasurementUnit);
+			var slider = AddFloatField(optionLabel, info.MinValue, info.MaxValue, info.MeasurementUnit);
 
 			slider.OnValueChanged += (v) => setSettingValue(property, v);
 
@@ -266,7 +268,7 @@ internal class CustomPropOptionControl : UISprite
 			yTB.relativePosition = new Vector3(zTB.relativePosition.x - 65, yTB.relativePosition.y);
 			xTB.relativePosition = new Vector3(yTB.relativePosition.x - 65, xTB.relativePosition.y);
 
-			var label = xTB.AddLabel(info.Name, SpriteAlignment.LeftCenter, 0.8F);
+			var label = xTB.AddLabel(optionLabel, SpriteAlignment.LeftCenter, 0.8F);
 
 			label.relativePosition = new Vector2(-xTB.relativePosition.x + (2 * Margin), label.relativePosition.y);
 
@@ -283,7 +285,7 @@ internal class CustomPropOptionControl : UISprite
 
 		t? getValue<t>(PropertyInfo property) => (t)property.GetValue(Value, null);
 
-		Dictionary<int, string> getEnumValues(Type enumType) => Enum.GetValues(enumType).Cast<object>().ToDictionary(x => (int)x, x => x.ToString().FormatWords());
+		Dictionary<int, string> getEnumValues(Type enumType) => Enum.GetValues(enumType).Cast<object>().ToDictionary(x => (int)x, x => Locale.Get($"Enum_{enumType.Name}_{x}", x.ToString().FormatWords()));
 
 		void setSettingValue(PropertyInfo property, object value)
 		{

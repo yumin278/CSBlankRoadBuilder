@@ -86,8 +86,10 @@ data.TrackLaneCount = tracks.Count;
 			return;
 
 		var name = ModOptions.BridgeBarriers is BridgeBarrierStyle.ConcreteBarrier ? "Concrete Barrier.obj" : "Soundwall.obj";
-		var meshLeft = AssetUtil.ImportAsset(ShaderType.Bridge, MeshType.Barriers, name, offset: -((roadInfo.TotalWidth / 2) - 0.45F + 0.8F));
-		var meshRight = AssetUtil.ImportAsset(ShaderType.Bridge, MeshType.Barriers, name, offset: (roadInfo.TotalWidth / 2) - 0.45F + 0.8F);
+		// The barrier's outer face sits 0.8 m past the road edge, and moves inward when a smaller deck overhang would leave it outside the deck
+		var outerFace = Math.Min(0.8F, AssetUtil.ElevatedMeshSideOffset + ModOptions.BridgeDeckOverhangValue);
+		var meshLeft = AssetUtil.ImportAsset(ShaderType.Bridge, MeshType.Barriers, name, offset: -((roadInfo.TotalWidth / 2) - 0.45F + outerFace));
+		var meshRight = AssetUtil.ImportAsset(ShaderType.Bridge, MeshType.Barriers, name, offset: (roadInfo.TotalWidth / 2) - 0.45F + outerFace);
 
 		var nodeLeft = new MeshInfo<NetInfo.Node, Node>(meshLeft);
 		var nodeRight = new MeshInfo<NetInfo.Node, Node>(meshRight);

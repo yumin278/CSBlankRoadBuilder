@@ -86,17 +86,22 @@ public class BlankRoadBuilderMod : BasePatcherMod<BlankRoadBuilderMod>
 		{
 			var dependencyInfos = base.DependencyInfos;
 
-			dependencyInfos.Add(get("Intersection Marking Tool", 2140418403ul, 2159934925uL));
+			dependencyInfos.Add(get("Intersection Marking Tool", 2140418403ul, 2159934925uL, extraIds: new[] { 3845628232ul }));
 			dependencyInfos.Add(get("Adaptive Networks", 3833664748ul, 2669938594uL));
 			dependencyInfos.Add(get("TM:PE", 1637663252ul, 2489276785uL));
 			dependencyInfos.Add(get("Network Anarchy", 2862881785ul, 2917150208uL, DependencyState.Disable));
 
 			return dependencyInfos;
 
-			static NeedDependencyInfo get(string name, ulong id, ulong id2, DependencyState dependency = DependencyState.Enable)
+			static NeedDependencyInfo get(string name, ulong id, ulong id2, DependencyState dependency = DependencyState.Enable, ulong[]? extraIds = null)
 			{
 				var allSearcher = IdSearcher.Invalid & new UserModNameSearcher(name, BaseMatchSearcher.Option.AllOptions | BaseMatchSearcher.Option.StartsWidth);
 				var anySearcher = new IdSearcher(id) | new IdSearcher(id2);
+
+				foreach (var extraId in extraIds ?? new ulong[0])
+				{
+					anySearcher |= new IdSearcher(extraId);
+				}
 
 				return new NeedDependencyInfo(dependency, allSearcher | anySearcher, name, id);
 			}
@@ -147,7 +152,7 @@ public class BlankRoadBuilderMod : BasePatcherMod<BlankRoadBuilderMod>
 			}
 			else
 			{
-				continueButton.tooltip = "Disable Road Builder to load into a save-game\r\nYou do not need the mod to use the roads you've generated";
+				continueButton.tooltip = Locale.Get("Menu_SaveDisabledTooltip", "Disable Road Builder to load into a save-game\r\nYou do not need the mod to use the roads you've generated");
 				continueButton.Disable();
 			}
 		}
@@ -162,10 +167,15 @@ public class BlankRoadBuilderMod : BasePatcherMod<BlankRoadBuilderMod>
 			}
 			else
 			{
-				loadGameButton.tooltip = "Disable Road Builder to load into a save-game\r\nYou do not need the mod to use the roads you've generated";
+				loadGameButton.tooltip = Locale.Get("Menu_SaveDisabledTooltip", "Disable Road Builder to load into a save-game\r\nYou do not need the mod to use the roads you've generated");
 				loadGameButton.Disable();
 			}
 		}
+	}
+
+	protected override void SetCulture(System.Globalization.CultureInfo culture)
+	{
+		BlankRoadBuilder.Localize.Culture = culture;
 	}
 
 	protected override bool PatchProcess()

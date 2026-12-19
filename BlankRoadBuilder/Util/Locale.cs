@@ -9,7 +9,7 @@ internal static class Locale
         try
         {
             var value = SingletonMod<BlankRoadBuilderMod>.Instance?.GetLocalizedString(key);
-            return string.IsNullOrEmpty(value) ? fallback : value!;
+            return string.IsNullOrEmpty(value) || value == key ? fallback : value!;
         }
         catch
         {

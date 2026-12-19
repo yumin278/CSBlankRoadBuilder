@@ -13,11 +13,20 @@ public class InitializeUI
 
 	public static void Postfix()
 	{
-		Debug.Log("Initializing");
+		Debug.Log("[RB] InitializeUI postfix");
 
-		var gameObject = new GameObject("Blank Road Builder UI Manager");
+		try
+		{
+			var gameObject = new GameObject("Blank Road Builder UI Manager");
 
-		gameObject.AddComponent<UIManager>();
+			gameObject.AddComponent<UIManager>();
+		}
+		catch (System.Exception ex)
+		{
+			Debug.Log($"[RB] InitializeUI failed: {ex}");
+			Debug.LogException(ex);
+			throw;
+		}
 	}
 }
 

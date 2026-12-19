@@ -59,7 +59,7 @@ public static class RoadBuilderUtil
 
 		SegmentUtil.ClearNodes();
 
-		yield return new StateInfo($"Preparing the road..", ElevationType.Basic);
+		yield return new StateInfo(Locale.Get("Gen_Preparing", "Preparing the road.."), ElevationType.Basic);
 
 		Exception? exception = null;
 		NetInfo? info = null;
@@ -94,7 +94,7 @@ public static class RoadBuilderUtil
 				break;
 			}
 
-			yield return new StateInfo($"Generating the {(elevation == ElevationType.Basic ? "Ground" : elevation.ToString())} level..", elevation);
+			yield return new StateInfo(string.Format(Locale.Get("Gen_GeneratingLevel", "Generating the {0} level.."), Locale.Get($"Enum_ElevationType_{elevation}", elevation == ElevationType.Basic ? "Ground" : elevation.ToString())), elevation);
 
 			var generatedInfo = GenerateRoadElevation(roadInfo, netElelvations[elevation], elevation, out exception);
 
@@ -107,7 +107,7 @@ public static class RoadBuilderUtil
 			yield break;
 		}
 
-		yield return new StateInfo($"Road generation completed, applying changes..");
+		yield return new StateInfo(Locale.Get("Gen_Applying", "Road generation completed, applying changes.."));
 
 		try
 		{
@@ -135,6 +135,8 @@ public static class RoadBuilderUtil
 		{
 			exception = null;
 
+			LogElevationInfo("before", elevation, netInfo);
+
 			roadInfo = roadInfo.DeepCopy()!;
 
 			if (elevation != ElevationType.Basic)
@@ -161,7 +163,7 @@ public static class RoadBuilderUtil
 
 			if (elevation is ElevationType.Elevated or ElevationType.Bridge || !roadInfo.Lanes.Any(x => x.Decorations.HasFlag(LaneDecoration.Barrier)))
 			{
-				AddBridgeBarriersAndPillar(netInfo, roadInfo);
+				AddBridgeBarriersAndPillar(netInfo, roadInfo, elevation);
 			}
 
 			netInfo.m_lanes = roadInfo.Lanes.SelectMany(x =>
@@ -173,7 +175,7 @@ public static class RoadBuilderUtil
 
 			if (netInfo.m_lanes.Length > 250)
 			{
-				throw new Exception("This road has too many lanes and will not work in-game, then road generation can not continue.");
+				throw new Exception(Locale.Get("Gen_TooManyLanes", "This road has too many lanes and will not work in-game, then road generation can not continue."));
 			}
 
 			FillNetInfo(roadInfo, elevation, netInfo);
@@ -188,6 +190,8 @@ public static class RoadBuilderUtil
 
 				Debug.LogError($"Failed to update mesh for {elevation} elevation: \r\n{ex}");
 			}
+
+			LogElevationInfo("after", elevation, netInfo);
 		}
 		catch (Exception ex)
 		{
@@ -222,18 +226,23 @@ public static class RoadBuilderUtil
 			});
 		}
 
-		if (roadInfo.DisabledElevations is not null && template.m_netAI is RoadAI roadAI)
+		LogTemplateElevations("template before instantiate", template);
+
+		var info = (NetInfo)(ToolsModifierControl.toolController.m_editPrefabInfo = AssetEditorRoadUtils.InstantiatePrefab(template, true));
+
+		// Disabled elevations are removed from the new instance only; the template prefab must stay untouched
+		if (roadInfo.DisabledElevations is not null && info.m_netAI is RoadAI roadAI)
 		{
 			if (roadInfo.DisabledElevations.Contains(RoadElevation.Elevated))
 			{
 				roadAI.m_elevatedInfo = null;
 			}
-			
+
 			if (roadInfo.DisabledElevations.Contains(RoadElevation.Bridge))
 			{
 				roadAI.m_bridgeInfo = null;
 			}
-			
+
 			if (roadInfo.DisabledElevations.Contains(RoadElevation.Tunnel))
 			{
 				roadAI.m_slopeInfo = null;
@@ -241,8 +250,62 @@ public static class RoadBuilderUtil
 			}
 		}
 
-		var info = (NetInfo)(ToolsModifierControl.toolController.m_editPrefabInfo = AssetEditorRoadUtils.InstantiatePrefab(template, true));
+		LogTemplateElevations("template after instantiate", template);
+		LogTemplateElevations("new road", info);
+
 		return info;
+	}
+
+	private static void LogElevationInfo(string stage, ElevationType elevation, NetInfo netInfo)
+	{
+		try
+		{
+			var itemClass = netInfo.m_class;
+			var milestone = GetField(netInfo, "m_UnlockMilestone") as UnityEngine.Object;
+			var bridgePillar = RoadUtils.GetNetAi(netInfo, "m_bridgePillarInfo") as UnityEngine.Object;
+			var middlePillar = RoadUtils.GetNetAi(netInfo, "m_middlePillarInfo") as UnityEngine.Object;
+
+			Debug.Log($"[RB class] {stage} | elevation={elevation} | name={netInfo.name}"
+				+ $" | ai={(netInfo.m_netAI == null ? "(null)" : netInfo.m_netAI.GetType().Name)}"
+				+ $" | class={(itemClass == null ? "(null)" : itemClass.name)}"
+				+ $" | level={(itemClass == null ? "(null)" : itemClass.m_level.ToString())}"
+				+ $" | layer={(itemClass == null ? "(null)" : itemClass.m_layer.ToString())}"
+				+ $" | trafficLights={RoadUtils.GetNetAi(netInfo, "m_trafficLights") ?? "(none)"}"
+				+ $" | milestone={(milestone == null ? "(null)" : milestone.name)}"
+				+ $" | uiCategory={GetField(netInfo, "m_UICategory") ?? "(null)"}"
+				+ $" | bridgePillar={(bridgePillar == null ? "(null)" : bridgePillar.name)}"
+				+ $" | middlePillar={(middlePillar == null ? "(null)" : middlePillar.name)}");
+		}
+		catch (Exception ex)
+		{
+			Debug.LogError($"[RB class] logging failed for {elevation}: {ex}");
+		}
+	}
+
+	private static void LogTemplateElevations(string stage, NetInfo? info)
+	{
+		if (info == null)
+		{
+			Debug.Log($"[RB class] {stage} | (null)");
+			return;
+		}
+
+		if (info.m_netAI is not RoadAI roadAI)
+		{
+			Debug.Log($"[RB class] {stage} | name={info.name} | ai={(info.m_netAI == null ? "(null)" : info.m_netAI.GetType().Name)}");
+			return;
+		}
+
+		Debug.Log($"[RB class] {stage} | name={info.name}"
+			+ $" | elevated={(roadAI.m_elevatedInfo == null ? "(null)" : roadAI.m_elevatedInfo.name)}"
+			+ $" | bridge={(roadAI.m_bridgeInfo == null ? "(null)" : roadAI.m_bridgeInfo.name)}"
+			+ $" | slope={(roadAI.m_slopeInfo == null ? "(null)" : roadAI.m_slopeInfo.name)}"
+			+ $" | tunnel={(roadAI.m_tunnelInfo == null ? "(null)" : roadAI.m_tunnelInfo.name)}");
+	}
+
+	private static object? GetField(object target, string fieldName)
+	{
+		return target.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.Public)?.GetValue(target);
 	}
 
 	private static void CopyProperties(object target, object origin)
@@ -293,11 +356,30 @@ public static class RoadBuilderUtil
 			netInfo.m_class = itemClass;
 		}
 
+		// Tunnels keep their own class because the tunnel class uses a different layer
+		if (roadInfo.ItemClassName is { Length: > 0 } itemClassName && elevation != ElevationType.Tunnel)
+		{
+			var foundClass = ItemClassCollection.FindClass(itemClassName);
+
+			if (foundClass != null)
+			{
+				netInfo.m_class = foundClass;
+			}
+			else
+			{
+				Debug.LogError($"[RB class] ItemClassName \"{itemClassName}\" was not found, keeping class \"{netInfo.m_class?.name}\" for the {elevation} elevation");
+			}
+		}
+
 		RoadUtils.SetNetAi(netInfo, "m_constructionCost", GetCost(roadInfo, elevation, false));
 		RoadUtils.SetNetAi(netInfo, "m_maintenanceCost", GetCost(roadInfo, elevation, true));
 		RoadUtils.SetNetAi(netInfo, "m_noiseAccumulation", (int)(netInfo.m_halfWidth / 3));
 		RoadUtils.SetNetAi(netInfo, "m_noiseRadius", (int)(netInfo.m_halfWidth * 2.5F));
-		RoadUtils.SetNetAi(netInfo, "m_trafficLights", netInfo.m_halfWidth >= 12F);
+		var trafficLights = roadInfo.TrafficLights.HasValue
+			? roadInfo.TrafficLights.Value && elevation != ElevationType.Slope && elevation != ElevationType.Tunnel
+			: netInfo.m_halfWidth >= 12F;
+
+		RoadUtils.SetNetAi(netInfo, "m_trafficLights", trafficLights);
 		RoadUtils.SetNetAi(netInfo, "m_highwayRules", roadInfo.HighwayRules);
 		RoadUtils.SetNetAi(netInfo, "m_enableZoning", roadInfo.RoadType != RoadType.Highway && elevation == ElevationType.Basic);
 
@@ -419,7 +501,7 @@ public static class RoadBuilderUtil
 		var stream = assembly.GetManifestResourceStream(resourceName);
 
 		if (stream == null)
-		{ throw new Exception("Could not load the expression: " + name); }
+		{ throw new Exception(string.Format(Locale.Get("Gen_ExpressionFailed", "Could not load the expression: {0}"), name)); }
 
 		using var ms = new MemoryStream();
 
@@ -439,14 +521,14 @@ public static class RoadBuilderUtil
 			: (int)Math.Ceiling(pavementCost + (asphaltCost * elevationCost)) * 100;
 	}
 
-	private static void AddBridgeBarriersAndPillar(NetInfo netInfo, RoadInfo roadInfo)
+	private static void AddBridgeBarriersAndPillar(NetInfo netInfo, RoadInfo roadInfo, ElevationType elevation)
 	{
 		if (netInfo.m_netAI is not RoadBridgeAI bridgeAI)
 		{
 			return;
 		}
 
-		foreach (var p in _pillars)
+		foreach (var p in elevation == ElevationType.Bridge ? _bridgePillars : _pillars)
 		{
 			if (roadInfo.TotalWidth - 4.5F < p.Key)
 			{
@@ -454,6 +536,17 @@ public static class RoadBuilderUtil
 			}
 
 			var template = PropUtil.GetProp(p.Value);
+
+			if (template is BridgePillarProp && string.IsNullOrEmpty(template.PropName))
+			{
+				// The pillar was cleared in the Custom Props options: generate this elevation without pillars
+				bridgeAI.m_bridgePillarInfo = null;
+				bridgeAI.m_bridgePillarOffset = 0F;
+				bridgeAI.m_middlePillarInfo = null;
+				bridgeAI.m_middlePillarOffset = 0F;
+				break;
+			}
+
 			var pillar = (BuildingInfo?)template;
 
 			if (pillar != null && template is BridgePillarProp pillarProp)
@@ -465,6 +558,18 @@ public static class RoadBuilderUtil
 				break;
 			}
 		}
+
+		if (ModOptions.DeckDepthChanged(elevation))
+		{
+			// The game puts a pillar's top at (offset - 1) m below the road. Keep it from ending below a shallower deck
+			var minimumOffset = 1F - ModOptions.DeckDepth(elevation);
+
+			if (bridgeAI.m_bridgePillarInfo != null)
+				bridgeAI.m_bridgePillarOffset = Math.Max(bridgeAI.m_bridgePillarOffset, minimumOffset);
+
+			if (bridgeAI.m_middlePillarInfo != null)
+				bridgeAI.m_middlePillarOffset = Math.Max(bridgeAI.m_middlePillarOffset, minimumOffset);
+		}
 	}
 
 	private static readonly Dictionary<float, Prop> _pillars = new()
@@ -474,6 +579,15 @@ public static class RoadBuilderUtil
 		{ 24F, Prop.Pillar24m   },
 		{ 16F, Prop.Pillar16m   },
 		{  0F, Prop.PillarSmall },
+	};
+
+	private static readonly Dictionary<float, Prop> _bridgePillars = new()
+	{
+		{ 38F, Prop.BridgePillar38m   },
+		{ 30F, Prop.BridgePillar30m   },
+		{ 24F, Prop.BridgePillar24m   },
+		{ 16F, Prop.BridgePillar16m   },
+		{  0F, Prop.BridgePillarSmall },
 	};
 
 	private static void GenerateLaneWidthsAndPositions(RoadInfo roadInfo)
