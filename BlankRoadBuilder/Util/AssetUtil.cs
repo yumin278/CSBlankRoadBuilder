@@ -190,10 +190,10 @@ public static class AssetUtil
 						xPos += xPos < 0 ? -xDiff : xDiff;
 					}
 
-					if (elevation is ElevationType.Elevated or ElevationType.Bridge && ModOptions.BridgeDeckDepthChanged && yPos < -0.3D)
+					if (ModOptions.DeckDepthChanged(elevation) && yPos < -0.3D)
 					{
 						// The built-in elevated mesh is ElevatedMeshDepth deep; scale everything below the road surface to the chosen depth
-						yPos *= ModOptions.BridgeDeckDepth / ElevatedMeshDepth;
+						yPos *= ModOptions.DeckDepth(elevation) / ElevatedMeshDepth;
 					}
 
 					if (yPos == 0D || (road.RoadType != RoadType.Road && curb != CurbType.TR && Math.Round(yPos, 2) == -0.3D))

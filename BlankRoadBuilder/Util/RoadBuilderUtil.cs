@@ -559,10 +559,10 @@ public static class RoadBuilderUtil
 			}
 		}
 
-		if (ModOptions.BridgeDeckDepthChanged)
+		if (ModOptions.DeckDepthChanged(elevation))
 		{
 			// The game puts a pillar's top at (offset - 1) m below the road. Keep it from ending below a shallower deck
-			var minimumOffset = 1F - ModOptions.BridgeDeckDepth;
+			var minimumOffset = 1F - ModOptions.DeckDepth(elevation);
 
 			if (bridgeAI.m_bridgePillarInfo != null)
 				bridgeAI.m_bridgePillarOffset = Math.Max(bridgeAI.m_bridgePillarOffset, minimumOffset);
